@@ -399,21 +399,27 @@
       <section id="sensor3" class="card">
         <h2 class="titulo-tema">3. Sensor de Nivel por Radar (Integrante 3)</h2>
 
-        <h3 class="subtema">Introducción y definición</h3>
-        <p class="texto">
-          Un sensor de nivel por radar mide qué tanto líquido o sólido a granel hay dentro de un tanque o un silo. No necesita tocar el material. El equipo lanza ondas de microondas hacia abajo y mide cuánto tardan en regresar o qué tanto cambia su frecuencia al rebotar (VEGA Grieshaber KG [VEGA], 2023). En la práctica funciona igual que un telémetro: calcula la distancia libre desde la antena hasta la superficie. Luego, con las medidas del depósito ya cargadas en su memoria (el punto vacío y el punto lleno), convierte esa distancia en altura de llenado o en un porcentaje directo para el operador (Emerson, s. f.-b).
-        </p>
-        <p class="texto">
-          En planta hay dos formas de vigilar un tanque: la medición continua, que lee todo el recorrido del nivel, y la detección puntual, que solo dispara una alarma cuando el producto cruza un límite (VEGA, s. f.-h). El radar entra en la primera categoría y manda una señal constante hacia el cuarto de control (VEGA, s. f.-k). A diferencia de los equipos ultrasónicos, las microondas no dependen de la velocidad del sonido en el aire. Por eso siguen midiendo bien aunque haya vapor denso, cambios bruscos de temperatura, presión alta o turbulencia (Emerson, s. f.-a).
-        </p>
+       <h3 class="subtema">Introducción y definición</h3>
+
+<p class="texto">
+  Un sensor de nivel por radar se utiliza para medir la cantidad de líquido o material sólido almacenado dentro de un tanque o silo sin necesidad de entrar en contacto con él. Su funcionamiento se basa en la emisión de ondas electromagnéticas de microondas que viajan hasta la superficie del producto y regresan al sensor después de reflejarse. A partir del tiempo que tarda la señal en regresar o de la variación de su frecuencia, el equipo calcula la distancia entre la antena y la superficie del material (VEGA Grieshaber KG [VEGA], 2023).
+</p>
+
+<p class="texto">
+  Una vez obtenida esta distancia, el sistema la compara con las dimensiones previamente configuradas del tanque para determinar el nivel de llenado o el porcentaje ocupado (Emerson, s. f.-b).
+</p>
+
+<p class="texto">
+  En los procesos industriales existen sistemas de medición continua y sistemas de detección puntual. Los sensores de radar pertenecen a la medición continua, ya que proporcionan información constante del nivel del producto. Una de sus principales ventajas es que las ondas de microondas no se ven afectadas significativamente por factores como vapor, cambios de temperatura, presión o turbulencias, lo que permite obtener mediciones confiables en condiciones donde otras tecnologías presentan dificultades (Emerson, s. f.-a).
+</p>
 <figure class="imagen-wiki">
   <img src="vega.jpg" alt="Sensor de nivel por radar VEGAPULS 6X">
   <figcaption class="pie-imagen">Figura 3. Sensor de nivel por radar, en este caso se muestra el VEGAPULS 6X.</figcaption>
 </figure>
         <h3 class="subtema">Funcionamiento</h3>
-        <p class="texto">
-          Todo depende de la constante dieléctrica (<em>ε<sub>r</sub></em>) del material. Cuando la onda choca contra una superficie con una constante distinta a la del aire o gas superior, parte de esa energía rebota hacia la antena (Emerson, 2012). El agua y las soluciones acuosas tienen constantes altas y devuelven un eco muy fuerte (Emerson, 2023). En cambio, los aceites, solventes o polvos muy secos reflejan poca señal, así que piden antenas más direccionales o frecuencias más altas para no perder la lectura (VEGA, s. f.-k).
-        </p>
+       <p class="texto">
+  El principio de funcionamiento está relacionado con la constante dieléctrica (<em>ε<sub>r</sub></em>) del material que se desea medir. Cuando la onda electromagnética emitida por el radar encuentra una superficie cuya constante dieléctrica es diferente a la del aire, una parte de la energía se refleja de regreso hacia la antena del sensor (Emerson, 2012). Materiales como el agua generan señales de retorno intensas debido a su alta constante dieléctrica, mientras que algunos aceites, solventes o polvos secos producen ecos más débiles, por lo que en esos casos pueden requerirse antenas más especializadas o frecuencias de operación más elevadas (VEGA, s. f.-k).
+</p>
         <p class="texto">
           Una sola antena transmite la onda y recibe el eco de vuelta (VEGA, s. f.-b). El modelo VEGAPULS 6X trabaja en tres bandas comerciales: 6 GHz (banda C), 26 GHz (banda K) y 80 GHz (banda W) (VEGA, s. f.-k). Además, su carcasa trae una marca que señala el plano de polarización; si al montarlo se gira un poco el cabezal, la señal esquiva mejor los rebotes contra las paredes o escaleras internas del tanque (VEGA, 2023).
         </p>
@@ -489,13 +495,15 @@
   <figcaption class="pie-imagen">Figura 4. Principio de medición de nivel mediante ondas electromagnéticas de radar (VEGAPULS 6X).</figcaption>
 </figure>
 
-        <h3 class="subtema">Tipo de sensor</h3>
-        <p class="texto">
-          Electrónico (transmisor activo y no intrusivo). A diferencia de un sensor pasivo que solo reacciona ante un cambio físico externo, el radar genera su propia señal de microondas para interrogar al proceso. En su versión estándar a dos hilos, recibe energía y envía la lectura por el mismo par de cables mediante un lazo de 4...20 mA con protocolo HART; además, se configura fácil desde una pantalla local, una computadora o por Bluetooth con el teléfono (VEGA, 2023; Emerson, 2025).
-        </p>
-        <p class="texto">
-          Al no tocar el producto, los modelos sin contacto como el VEGAPULS 6X tampoco sufren desgaste mecánico ni corrosión. Incluso pueden medir a través del techo de tanques de plástico sin necesidad de abrirles una boquilla (VEGA, s. f.-b; VEGA, s. f.-h).
-        </p>
+       <h3 class="subtema">Tipo de sensor</h3>
+
+<p class="texto">
+  El sensor de nivel por radar pertenece a la categoría de sensores electrónicos activos, ya que genera sus propias ondas electromagnéticas para realizar la medición. En aplicaciones industriales suele utilizar transmisores de dos hilos que emplean una señal estándar de 4 a 20 mA, además de protocolos de comunicación como HART para enviar la información al sistema de control (VEGA, 2023; Emerson, 2025).
+</p>
+
+<p class="texto">
+  Al tratarse de una tecnología de medición sin contacto, presenta ventajas importantes como la ausencia de desgaste mecánico, menores requerimientos de mantenimiento y una alta resistencia frente a productos corrosivos o condiciones exigentes de operación. Además, algunos modelos pueden medir a través de recipientes plásticos sin necesidad de contacto directo con el producto (VEGA, s. f.-b; VEGA, s. f.-h).
+</p>
 
         <h3 class="subtema">Hoja de datos (Modelo comercial: VEGAPULS 6X — VEGA Grieshaber KG)</h3>
         <p class="texto">
@@ -565,8 +573,8 @@
         </table>
 
         <p class="texto">
-          <strong>Notas de montaje:</strong> Conviene instalar el sensor al menos a 200 mm de la pared del tanque y lejos del chorro de llenado para evitar lecturas erráticas (VEGA, 2023). Al encenderlo por primera vez hay que elegir el modo regional del país —por ejemplo, el Modo 1 en Norteamérica y Europa— para respetar las normas de radiofrecuencia, y correr un mapeo de ecos falsos si el tanque tiene agitadores o costras adheridas (VEGA, 2023; VEGA, 2022).
-        </p>
+  <strong>Notas de montaje:</strong> Para obtener mediciones confiables, se recomienda instalar el sensor a una distancia mínima aproximada de 200 mm respecto a las paredes del tanque y evitar su colocación directamente sobre el punto de entrada del producto. Asimismo, es conveniente realizar un ajuste inicial de ecos falsos cuando existan agitadores, tuberías internas u otros elementos que puedan generar reflexiones adicionales de la señal. También deben configurarse correctamente los parámetros de funcionamiento de acuerdo con la normativa de radiofrecuencia aplicable en la región donde será instalado el equipo (VEGA, 2022; VEGA, 2023).
+</p>
 
         <h3 class="subtema">Ejemplo de aplicaciones en la industria</h3>
         <ul class="lista-wiki">
