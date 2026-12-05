@@ -1005,38 +1005,326 @@
         <p class="texto">Describe aquí las aplicaciones industriales.</p>
       </section>
 
-      <!-- *******************************************************************
+      <!-- ***********************
            SECCIÓN 5: SENSOR DE NIVEL HIDROSTÁTICO
-           ******************************************************************* -->
+           *********************** -->
       <section id="sensor5" class="card">
         <h2 class="titulo-tema">5. Sensor de nivel hidrostático</h2>
-        
-        <h3 class="subtema">Funcionamiento</h3>
-        <!-- EDITAR: Explicación del funcionamiento -->
-        <p class="texto">Explica aquí el funcionamiento.</p>
-        
+        <p class="texto">
+          <em>Principio de funcionamiento, tipos de sensores, tecnologías internas, hojas de especificaciones y criterios prácticos de instalación en campo.</em>
+        </p>
+
+        <table class="datasheet-table">
+          <thead>
+            <tr>
+              <th>Materia / Área</th>
+              <th>Variable de Proceso</th>
+              <th>Salidas Comerciales</th>
+              <th>Bibliografía Consultada</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Instrumentación Industrial</strong></td>
+              <td>Nivel continuo y presión hidrostática</td>
+              <td><code>4–20 mA</code> (2 hilos), <code>HART</code>, <code>Modbus RTU</code>, <code>0–10 V</code></td>
+              <td>Creus Solé (8.ª Ed.), Lipták (Vol. 1), Dunn</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="subtema">5.1 Funcionamiento: ¿Cómo funciona la medición hidrostática?</h3>
+        <p class="texto">
+          Medir nivel por presión hidrostática es una de las técnicas más directas y confiables que existen en la industria. No requiere partes móviles dentro del tanque ni depende de la forma que tenga el recipiente. Como explica Antonio Creus Solé en <em>Instrumentación Industrial</em> y también se detalla en el manual de Béla G. Lipták, todo parte del principio básico de la hidrostática: el peso de una columna de líquido en reposo genera una presión en el fondo que crece de manera lineal conforme sube el nivel.
+        </p>
+        <p class="texto">
+          Aquí el área o el volumen del tanque no importan. Da igual si el líquido está en un pozo estrecho de dos pulgadas o en una cisterna rectangular gigante; si la altura de la columna es la misma y se trata del mismo fluido, la presión abajo será idéntica. Por eso, si conocemos la densidad del líquido, convertir presión en altura de nivel es inmediato.
+        </p>
+        <p class="texto">
+          <strong>Fórmulas base del cálculo hidrostático:</strong><br>
+          <strong>1. Para tanques abiertos a la atmósfera (presión manométrica):</strong> <code>P = ρ · g · h</code> &nbsp;→&nbsp; <code>h = P / (ρ · g)</code><br>
+          <strong>2. Para tanques cerrados o presurizados (presión diferencial):</strong> <code>ΔP = P_fondo − P_gas = ρ · g · h</code> &nbsp;→&nbsp; <code>h = (P_1 − P_2) / (ρ · g)</code><br>
+          Donde <code>P</code> es la presión hidrostática [Pa], <code>ρ</code> es la densidad del líquido [kg/m³], <code>g</code> es la gravedad [9.81 m/s²] y <code>h</code> es la altura del nivel [m].
+        </p>
+        <p class="texto">
+          En campo es muy común trabajar directamente en metros o milímetros de columna de agua (<code>mH₂O</code> o <code>mmH₂O</code>). Cuando se usa esta unidad, basta con multiplicar la altura por la gravedad específica (<code>SG</code>) del líquido respecto al agua: <code>P [mmH₂O] = h [mm] × SG</code>. El único punto crítico que nunca se debe perder de vista es la densidad. Si la temperatura del proceso cambia mucho o varía la concentración de una mezcla química, la densidad cambia y la lectura de nivel se desvía si no se compensa.
+        </p>
+
         <!-- EDITAR IMAGEN: Reemplaza el enlace dentro de src="..." -->
         <figure class="imagen-wiki">
           <img src="https://via.placeholder.com/500x250?text=Diagrama+Sensor+Hidrostatico" alt="Sensor hidrostático">
           <figcaption class="pie-imagen">Figura 8. Sonda de presión hidrostática sumergible.</figcaption>
         </figure>
-        
-        <h3 class="subtema">Tipo de sensor</h3>
-        <p class="texto">Electrónico / Piezorresistivo.</p>
-        
-        <!-- EDITAR: Marca, modelo y datos reales de la tabla -->
-        <h3 class="subtema">Hoja de datos (Modelo comercial: [Marca y Modelo])</h3>
+
+        <h3 class="subtema">5.2 Tipo de sensor (según montaje y tecnología interna)</h3>
+        <p class="texto">
+          <strong>Clasificación general:</strong> Electrónico / Piezorresistivo, Capacitivo y Resonante. Revisando los textos de Creus Solé, Lipták y Dunn, los sensores hidrostáticos se agrupan en tres diseños físicos principales dependiendo de si el tanque está abierto o presurizado y de cómo se monta el equipo:
+        </p>
+        <ul class="texto">
+          <li>
+            <strong>Sondas sumergibles (de pozo o inmersión):</strong> Van colgadas desde la parte superior del tanque o pozo mediante su propio cable. La cápsula queda sumergida cerca del fondo con protección <code>IP68</code>, fabricada normalmente en acero inoxidable 316L o titanio para aguantar la corrosión. El cable lleva un refuerzo interno de Kevlar para que no se estire con su propio peso.
+          </li>
+          <li>
+            <strong>Transmisores de montaje lateral o brida rasante:</strong> Se enroscan o embridan directamente en la pared baja del tanque. Su principal ventaja es que el diafragma queda completamente al ras de la pared interior, evitando rincones donde se acumulen lodos, pastas o líquidos viscosos que terminarían tapando una toma convencional.
+          </li>
+          <li>
+            <strong>Transmisores de presión diferencial (celdas d/p):</strong> Son los que se usan cuando el tanque está cerrado y presurizado (por ejemplo, en calderas o reactores). Se conectan dos tomas: la de alta presión va al fondo del tanque y la de baja va arriba, en la zona de gas o vapor. Así, el instrumento resta automáticamente la presión interna del tanque y deja únicamente el peso de la columna de líquido.
+          </li>
+        </ul>
+
+        <h3 class="subtema">¿Para qué sirve el tubo capilar dentro del cable?</h3>
+        <p class="texto">
+          Cuando medimos en un tanque abierto o en un río, la presión atmosférica cambia todo el día según el clima. Esas variaciones parecen pequeñas, pero <code>±30 mbar</code> de cambio barométrico equivalen a un error de <code>±30 cm</code> en la medición de agua. Para evitar eso, el sensor necesita comparar la presión del agua contra la presión atmosférica real de ese instante.
+        </p>
+        <p class="texto">
+          La solución está dentro del mismo cable de la sonda: además de los hilos eléctricos, el cable trae un microtubo hueco de aire (<em>vent tube</em>) que comunica la parte trasera del diafragma con el exterior. Para que no entre humedad ni se condense agua adentro de ese tubito —porque si se tapa con una gota de agua el sensor deja de medir bien—, la punta superior del cable se mete dentro de una caja de conexiones ventilada con un filtro hidrofóbico o una cápsula desecante.
+        </p>
+
+        <h3 class="subtema">Tecnologías internas de medición (Celdas sensoras)</h3>
+        <p class="texto">
+          Como explica William C. Dunn en su libro de instrumentación y sensores, la presión del líquido empuja un diafragma y esa deformación mecánica tiene que convertirse en una señal eléctrica. Hoy en día se utilizan cuatro tipos principales de celdas:
+        </p>
+
         <table class="datasheet-table">
-          <tr><th>Parámetro</th><th>Especificación</th></tr>
-          <tr><td><strong>Rango</strong></td><td>-</td></tr>
-          <tr><td><strong>Sensibilidad</strong></td><td>-</td></tr>
-          <tr><td><strong>Error / Precisión</strong></td><td>-</td></tr>
-          <tr><td><strong>Tipo de alimentación</strong></td><td>-</td></tr>
-          <tr><td><strong>Señal de salida</strong></td><td>-</td></tr>
+          <thead>
+            <tr>
+              <th>Tipo de Celda</th>
+              <th>¿Cómo funciona por dentro?</th>
+              <th>Puntos a favor</th>
+              <th>Desventajas / Dónde conviene</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Piezorresistiva de silicio</strong></td>
+              <td>Tiene un puente de Wheatstone grabado en silicio, aislado del líquido mediante un diafragma metálico y aceite de relleno.</td>
+              <td>Muy sensible, buena señal eléctrica y permite fabricar sondas muy delgadas (Ø 16 a 22 mm).</td>
+              <td>Le afectan los cambios bruscos de temperatura si no está bien compensada; si se rompe el diafragma puede fugar aceite.</td>
+            </tr>
+            <tr>
+              <td><strong>Cerámica capacitiva (Al₂O₃)</strong></td>
+              <td>Usa un diafragma cerámico seco de alúmina que cambia su capacitancia frente a un electrodo fijo al flexionarse.</td>
+              <td>Aguanta fluidos abrasivos, químicos fuertes y sobrepresiones altísimas sin deformarse ni usar aceite.</td>
+              <td>Suele tener mayor diámetro y requiere electrónica muy estable para leer cambios pequeños de capacitancia.</td>
+            </tr>
+            <tr>
+              <td><strong>Cerámica piezorresistiva</strong></td>
+              <td>Lleva galgas extensiométricas impresas directamente detrás de un diafragma cerámico seco.</td>
+              <td>Buena estabilidad con el paso del tiempo, precio accesible y sin aceite interno.</td>
+              <td>Es más frágil ante golpes mecánicos directos o caídas bruscas.</td>
+            </tr>
+            <tr>
+              <td><strong>Silicio resonante</strong></td>
+              <td>Un microelemento de silicio vibra a su frecuencia natural; al recibir presión cambia su tensión y varía la frecuencia.</td>
+              <td>Exactitud altísima (hasta ±0.04% del span) y salida digital directa sin pérdida por conversión analógica.</td>
+              <td>Precio elevado; se reserva para transmisores diferenciales de procesos críticos.</td>
+            </tr>
+          </tbody>
         </table>
-        
-        <h3 class="subtema">Ejemplo de aplicaciones en la industria</h3>
-        <p class="texto">Describe aquí las aplicaciones industriales.</p>
+
+        <h3 class="subtema">5.3 Hoja de datos (Modelos comerciales: WIKA LH-20 y Endress+Hauser FMX21)</h3>
+        <p class="texto">
+          Para tener datos reales de selección de equipo, en la siguiente tabla se resumen las características típicas de una sonda hidrostática industrial estándar (tomando como referencia familias comerciales como WIKA LH-20 y Endress+Hauser FMX21):
+        </p>
+
+        <table class="datasheet-table">
+          <thead>
+            <tr>
+              <th>Parámetro / Característica</th>
+              <th>Versión Estándar</th>
+              <th>Versión Especial / Alta Gama</th>
+              <th>Notas prácticas para selección</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Rango de medición</strong></td>
+              <td>0...1 mH₂O hasta 0...250 mH₂O (0.1 a 25 bar)</td>
+              <td>Desde 0...0.4 mH₂O hasta 0...600 mH₂O</td>
+              <td>Con protocolo HART se puede reescalar el rango en campo.</td>
+            </tr>
+            <tr>
+              <td><strong>Sensibilidad</strong></td>
+              <td>0.16 mA / % del span (lazo 4...20 mA)</td>
+              <td>1.6 mA / mH₂O (calibrado a 0...10 mH₂O)</td>
+              <td>Salida lineal proporcional a la presión hidrostática aplicada.</td>
+            </tr>
+            <tr>
+              <td><strong>Sobrecarga máxima</strong></td>
+              <td>3 a 4 veces el rango nominal</td>
+              <td>Hasta 10 veces el rango (celda cerámica)</td>
+              <td>Evita daños por golpes de ariete al arrancar bombas.</td>
+            </tr>
+            <tr>
+              <td><strong>Error / Precisión (Exactitud total)</strong></td>
+              <td>≤ ±0.25% del Span</td>
+              <td>≤ ±0.10% o ±0.15% del Span</td>
+              <td>Ya incluye linealidad, histéresis y repetibilidad.</td>
+            </tr>
+            <tr>
+              <td><strong>Señal de salida</strong></td>
+              <td>4...20 mA a 2 hilos</td>
+              <td>4...20 mA + HART, Modbus RTU (RS-485) o 0...10 V</td>
+              <td>El lazo 4–20 mA aguanta distancias largas sin ruido.</td>
+            </tr>
+            <tr>
+              <td><strong>Tipo de alimentación</strong></td>
+              <td>10...30 V DC (normalmente 24 V DC)</td>
+              <td>10...30 V DC con certificación intrínseca Ex ia</td>
+              <td>Resistencia máxima de carga: <code>R_L ≤ (V_fuente − 10 V) / 0.022 A</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Temperatura de trabajo</strong></td>
+              <td>-10 °C a +70 °C</td>
+              <td>-20 °C a +100 °C (con cable de teflón FEP)</td>
+              <td>Nunca dejar que el líquido se congele sobre el sensor.</td>
+            </tr>
+            <tr>
+              <td><strong>Deriva térmica</strong></td>
+              <td>≤ ±0.2% cada 10 °C</td>
+              <td>≤ ±0.08% cada 10 °C (con Pt100 interno)</td>
+              <td>La densidad del agua también cambia ligeramente con la temperatura.</td>
+            </tr>
+            <tr>
+              <td><strong>Materiales húmedos</strong></td>
+              <td>Acero inoxidable 316L y juntas de Viton (FKM)</td>
+              <td>Titanio Grado 2 o Hastelloy C-276 con juntas EPDM/FFKM</td>
+              <td>En agua de mar o salmuera el acero 316L se pica; usar titanio.</td>
+            </tr>
+            <tr>
+              <td><strong>Cubierta del cable</strong></td>
+              <td>Poliuretano (PUR) para agua limpia</td>
+              <td>Polietileno (PE) para drenaje; FEP para ácidos/solventes</td>
+              <td>Siempre incluye tubo capilar y alma de Kevlar.</td>
+            </tr>
+            <tr>
+              <td><strong>Protección ambiental</strong></td>
+              <td>IP68 (sumergible permanente)</td>
+              <td>IP68 + ATEX / IECEx Zona 0 para atmósferas explosivas</td>
+              <td>En zonas explosivas exige barrera Zener o aislador galvánico.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="subtema">Comparativa rápida frente a otros sensores de nivel</h3>
+        <table class="datasheet-table">
+          <thead>
+            <tr>
+              <th>Factor de comparación</th>
+              <th>Hidrostático</th>
+              <th>Ultrasónico</th>
+              <th>Radar (80 GHz)</th>
+              <th>Capacitivo / Conductivo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Espuma en la superficie</strong></td>
+              <td>No le afecta (solo mide el peso del líquido)</td>
+              <td>Le afecta mucho (absorbe el eco)</td>
+              <td>Lo maneja bien si la espuma no es muy densa</td>
+              <td>Puede dar lecturas falsas si la espuma conduce</td>
+            </tr>
+            <tr>
+              <td><strong>Vapores, polvo o condensación</strong></td>
+              <td>No le afecta</td>
+              <td>Le afecta bastante (cambia la velocidad del sonido)</td>
+              <td>Casi inmune, ideal para tanques con vapor</td>
+              <td>La condensación en la varilla puede causar error</td>
+            </tr>
+            <tr>
+              <td><strong>¿Depende de la densidad?</strong></td>
+              <td>Sí, totalmente</td>
+              <td>No, mide distancia por tiempo de vuelo</td>
+              <td>No, mide distancia con ondas electromagnéticas</td>
+              <td>No, depende de la constante dieléctrica</td>
+            </tr>
+            <tr>
+              <td><strong>Turbulencia o agitación</strong></td>
+              <td>Necesita tubo tranquilizador para no oscilar</td>
+              <td>Puede perder el eco si hay mucho oleaje</td>
+              <td>Funciona bien gracias a su haz estrecho</td>
+              <td>Requiere sujetar bien el electrodo</td>
+            </tr>
+            <tr>
+              <td><strong>Costo e instalación</strong></td>
+              <td>Accesible y fácil de instalar</td>
+              <td>Económico y sin contacto con el fluido</td>
+              <td>Más costoso, pero sin contacto</td>
+              <td>Económico, pero invasivo</td>
+            </tr>
+            <tr>
+              <td><strong>Dónde brilla más</strong></td>
+              <td>Pozos profundos, cisternas, cárcamos y tanques presurizados (con d/p).</td>
+              <td>Canales abiertos y tanques de agua limpios.</td>
+              <td>Reactores químicos, tanques con vapor y líquidos agresivos.</td>
+              <td>Control de nivel on/off o tanques pequeños limpios.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="subtema">5.4 Ejemplo de aplicaciones en la industria y calibración en campo</h3>
+        <p class="texto">
+          Se emplea en la medición continua de nivel en pozos profundos, cisternas, cárcamos de bombeo, canales abiertos, tanques de almacenamiento de químicos o combustibles y reactores presurizados (mediante transmisores diferenciales). Cuando se configura un transmisor hidrostático en planta, hay que definir qué presión corresponde a <code>4 mA</code> (cero de escala o <code>LRV</code>) y qué presión corresponde a <code>20 mA</code> (fondo de escala o <code>URV</code>). Si el sensor no está exactamente en el fondo del tanque, también hay que tomar en cuenta esa altura muerta.
+        </p>
+        <p class="texto">
+          <strong>Caso práctico: Tanque con ácido sulfúrico al 98%</strong><br>
+          <strong>Condiciones:</strong> Tanque abierto de <code>6 m</code> de altura con ácido sulfúrico al 98% (<code>SG = 1.84</code>, es decir, <code>ρ = 1840 kg/m³</code>). El sensor se instala en una boquilla lateral a <code>0.25 m</code> del fondo y queremos medir desde ese punto hasta <code>5.50 m</code> arriba.
+        </p>
+        <ul class="texto">
+          <li><strong>Ajuste de 4 mA (LRV):</strong> <code>0 kPa</code> (cuando el nivel llega justo a la altura del sensor, a <code>0.25 m</code> del fondo).</li>
+          <li><strong>Ajuste de 20 mA (URV):</strong> <code>P = ρ · g · h = 1840 kg/m³ × 9.81 m/s² × 5.50 m = 99,277 Pa ≈ 99.28 kPa</code>.</li>
+          <li><strong>Lectura en el PLC:</strong> Si el transmisor envía <code>13.6 mA</code>, el porcentaje de escala es <code>(13.6 − 4) / 16 = 0.60</code> (60%). Eso equivale a <code>0.60 × 5.50 m = 3.30 m</code> sobre el sensor. Sumando los <code>0.25 m</code> de montaje, el nivel real en el tanque es de <strong><code>3.55 m</code></strong>.</li>
+        </ul>
+
+        <h3 class="subtema">Problemas comunes en campo y cómo resolverlos</h3>
+        <p class="texto">
+          En la práctica, casi todas las fallas de estos sensores vienen de detalles mecánicos en la instalación y no de que la electrónica se haya quemado:
+        </p>
+
+        <table class="datasheet-table">
+          <thead>
+            <tr>
+              <th>¿Qué falla se observa?</th>
+              <th>¿Por qué pasa?</th>
+              <th>¿Cómo se soluciona?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>La lectura sube o baja sola según la hora del día o el clima</strong></td>
+              <td>Se tapó el tubo capilar de aire por condensación, porque apretaron de más el prensaestopas o doblaron mucho el cable.</td>
+              <td>Usar una caja de conexiones con filtro respirador hidrofóbico, no estrangular el cable y jamás tapar el tubito con silicón.</td>
+            </tr>
+            <tr>
+              <td><strong>La señal brinca o oscila todo el tiempo</strong></td>
+              <td>Hay mucha turbulencia por un agitador, por el chorro de llenado cayendo encima o por el arranque de bombas.</td>
+              <td>Meter la sonda dentro de un tubo tranquilizador (<em>stilling well</em>) con perforaciones laterales y ponerle un contrapeso abajo.</td>
+            </tr>
+            <tr>
+              <td><strong>La lectura se queda pegada en aguas negras o lodos</strong></td>
+              <td>La suciedad o los sólidos taparon los agujeros de la punta protectora y presionan el diafragma.</td>
+              <td>Quitar la tapa protectora frontal si el fabricante lo permite, o cambiar a un sensor de diafragma rasante (<em>flush</em>).</td>
+            </tr>
+            <tr>
+              <td><strong>Hay un error fijo en porcentaje en todo el tanque</strong></td>
+              <td>La densidad real del líquido ya no coincide con la que se programó en el transmisor.</td>
+              <td>Recalibrar el valor de 20 mA con la densidad real o compensar con un sensor de temperatura.</td>
+            </tr>
+            <tr>
+              <td><strong>La corriente se va a 3.6 mA o pasa de 21 mA</strong></td>
+              <td>Falla interna del equipo, diafragma dañado por golpe de ariete o caída de voltaje en el lazo.</td>
+              <td>Medir voltaje en las terminales del sensor (debe tener al menos 10–12 V DC cuando marca 20 mA) y revisar el estado físico del diafragma.</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3 class="subtema">Referencias bibliográficas</h3>
+        <ul class="texto">
+          <li>Creus Solé, A. (2010). <em>Instrumentación Industrial</em> (8.ª ed.). Alfaomega / Marcombo. (Capítulo 5: Medición de Nivel).</li>
+          <li>Dunn, W. C. (2005). <em>Introduction to Instrumentation, Sensors, and Process Control</em>. Artech House. (Chapter 3: Pressure and Level Sensors).</li>
+          <li>Lipták, B. G. (Ed.). (2003). <em>Instrument Engineers' Handbook, Volume 1: Process Measurement and Analysis</em> (4th ed.). CRC Press. (Chapter 3: Level Measurement).</li>
+        </ul>
       </section>
 
       <!-- *******************************************************************
