@@ -325,40 +325,174 @@
            ******************************************************************* -->
       <section id="sensor1" class="card">
         <h2 class="titulo-tema">1. Sensor de Nivel por Flotador (Fernanda Zoe Rodríguez Hernández)</h2>
-        
+
+        <h3 class="subtema">Introducción y definición</h3>
+        <p class="texto">
+          Un sensor de nivel por flotador es un instrumento de medición directa diseñado para detectar la altura o presencia de un líquido dentro de un tanque, cisterna o recipiente mediante un elemento flotante que acompaña en todo momento la superficie del fluido (Creus Solé, 2011; Dunn, 2006).
+        </p>
+        <p class="texto">
+          A diferencia de las tecnologías sin contacto, este dispositivo opera sumergido directamente en el líquido de proceso. Su desplazamiento vertical se traduce en una señal eléctrica discreta (encendido/apagado para alarmas de nivel alto o bajo) o en una medición continua proporcional al porcentaje de llenado del depósito (Creus Solé, 2011; Lipták, 2003).
+        </p>
+        <p class="texto">
+          Debido a su simplicidad constructiva y fiabilidad mecánica, representa uno de los métodos más extendidos en la instrumentación industrial para líquidos limpios, ya que su lectura no depende de propiedades eléctricas del fluido como la conductividad o la constante dieléctrica (Lipták, 2003; Termosoluciones, s. f.).
+        </p>
+
+        <figure class="imagen-wiki">
+          <img src="https://via.placeholder.com/500x250?text=Sensor+Flotador+Comercial" alt="Sensor de nivel por flotador Intempco LFT01">
+          <figcaption class="pie-imagen">Figura 1. Sensor de nivel por flotador magnético guiado (modelo de referencia Intempco Serie LFT01).</figcaption>
+        </figure>
+
         <h3 class="subtema">Funcionamiento</h3>
         <p class="texto">
-          El sensor de nivel por flotador es un instrumento de medición directa cuyo principio físico se basa en la flotabilidad y el principio de Arquímedes: todo cuerpo sumergido parcial o totalmente en un fluido experimenta un empuje vertical hacia arriba igual al peso del fluido desalojado (Creus Solé, 2011; Dunn, 2006). Para que el dispositivo opere correctamente, la densidad del flotador debe ser menor que la del líquido medido, permitiendo que este permanezca en la superficie y siga de forma continua los ascensos y descensos del nivel dentro del tanque (Creus Solé, 2011; Lipták, 2003).
+          El principio físico de operación se fundamenta en el principio de Arquímedes y el equilibrio de flotación: todo cuerpo sumergido parcial o totalmente en un fluido en reposo experimenta una fuerza de empuje vertical hacia arriba igual al peso del volumen de líquido desalojado (Creus Solé, 2011; Dunn, 2006). La condición de equilibrio del flotador se expresa mediante la relación:
+        </p>
+        <div class="ecuacion-box">
+          <div class="ecuacion-math">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+              <mrow>
+                <msub>
+                  <mi>F</mi>
+                  <mi>e</mi>
+                </msub>
+                <mo>=</mo>
+                <msub>
+                  <mi>&#x03C1;</mi>
+                  <mi>f</mi>
+                </msub>
+                <mo>&#x22C5;</mo>
+                <mi>g</mi>
+                <mo>&#x22C5;</mo>
+                <msub>
+                  <mi>V</mi>
+                  <mi>s</mi>
+                </msub>
+              </mrow>
+            </math>
+          </div>
+          <span class="ecuacion-num">(1)</span>
+        </div>
+        <p class="texto">
+          Donde <em>F<sub>e</sub></em> es el empuje hidrostático, <em>ρ<sub>f</sub></em> es la densidad del líquido, <em>g</em> es la aceleración de la gravedad y <em>V<sub>s</sub></em> es el volumen sumergido del flotador (Dunn, 2006). Para asegurar que el elemento permanezca siempre flotando en la interfaz líquido-gas, la densidad media del flotador debe ser inferior a la del fluido medido (Creus Solé, 2011).
         </p>
         <p class="texto">
-          En su configuración industrial más extendida —conocida como flotador magnético guiado o cadena <em>reed</em>—, el elemento flotante incorpora un imán permanente en su interior y se desplaza verticalmente a lo largo de un tubo guía no magnético inmerso en el recipiente (Creus Solé, 2011; Intempco, s. f.). Dentro del tubo guía se aloja una serie de interruptores magnéticos herméticos (<em>reed switches</em>) conectados en serie mediante resistencias de precisión; conforme el imán del flotador sube o baja junto con la superficie del líquido, activa secuencialmente los interruptores internos y genera una variación de resistencia eléctrica proporcional a la altura del fluido, la cual un transmisor electrónico convierte en una señal analógica estándar (Intempco, s. f.; Termosoluciones, s. f.).
+          En su variante industrial continua más utilizada —conocida como cadena <em>reed</em> o flotador magnético guiado—, el flotador aloja un imán permanente en su interior y se desliza libremente a lo largo de un vástago o tubo guía sellado de acero inoxidable o polímero no magnético (Creus Solé, 2011; Intempco, s. f.). Dentro del tubo se dispone una red escalonada de interruptores magnéticos herméticos (<em>reed switches</em>) y resistencias de precisión; conforme el imán asciende o desciende con el nivel, cierra los contactos correspondientes y modifica la resistencia total del divisor de tensión, señal que el cabezal electrónico convierte en una corriente estándar de 4 a 20 mA (Intempco, s. f.; Termosoluciones, s. f.).
         </p>
-        
-        <!-- EDITAR IMAGEN: Pega el enlace de la imagen dentro de src="..." y ajusta el pie de figura -->
+        <p class="texto">
+          De acuerdo con su configuración mecánica y aplicación en planta, estos instrumentos se clasifican en dos variantes principales:
+        </p>
+        <ul class="lista-wiki">
+          <li>
+            <strong>Interruptores de nivel por flotador (detección puntual):</strong> Utilizan un flotador basculante con cable o un flotador guiado corto con uno o dos contactos <em>reed</em> para activar bombas o alarmas al alcanzar un nivel específico (Creus Solé, 2011; WIKA, s. f.).
+          </li>
+          <li>
+            <strong>Transmisores de nivel por flotador magnético (medición continua):</strong> Emplean un tubo guía vertical con cadena resistiva de contactos <em>reed</em> o elemento magnetostrictivo para entregar una lectura continua del nivel a lo largo de todo el tanque (Intempco, s. f.; Lipták, 2003).
+          </li>
+        </ul>
+
         <figure class="imagen-wiki">
-          <img src="https://via.placeholder.com/500x250?text=Diagrama+Sensor+Flotador" alt="Diagrama sensor de flotador">
-          <figcaption class="pie-imagen">Figura 1. Principio de funcionamiento de un sensor de nivel por flotador magnético guiado.</figcaption>
+          <img src="https://via.placeholder.com/500x250?text=Diagrama+Flotador+Magnetico" alt="Principio de funcionamiento de un sensor de nivel por flotador magnético guiado">
+          <figcaption class="pie-imagen">Figura 2. Principio de funcionamiento interno de un transmisor de nivel por flotador magnético guiado.</figcaption>
         </figure>
-        
+
         <h3 class="subtema">Tipo de sensor</h3>
         <p class="texto">
-          Electromecánico (combina un elemento primario mecánico —el flotador móvil— con un sistema eléctrico de conmutación magnética <em>reed</em> y acondicionamiento electrónico de señal) (Creus Solé, 2011; Intempco, s. f.).
+          El sensor de nivel por flotador pertenece a la categoría de sensores electromecánicos de contacto directo, ya que combina un elemento primario mecánico móvil (el flotador) con un sistema eléctrico de conmutación magnética (<em>reed switches</em>) y acondicionamiento electrónico de señal (Creus Solé, 2011; Intempco, s. f.).
         </p>
-        
-        <h3 class="subtema">Hoja de datos (Modelo comercial: Transmisor de nivel continuo por flotador Intempco Serie LFT01)</h3>
-        <table class="datasheet-table">
-          <tr><th>Parámetro</th><th>Especificación</th></tr>
-          <tr><td><strong>Rango</strong></td><td>De 0,15 m (6 in) hasta 2,44 m (96 in) de longitud de sonda</td></tr>
-          <tr><td><strong>Sensibilidad</strong></td><td>Resolución discreta de 6,35 mm (0,25 in) o 12,7 mm (0,50 in) según el espaciado de los interruptores <em>reed</em></td></tr>
-          <tr><td><strong>Error / Precisión</strong></td><td>≤ ±1,5 % del alcance total (FS) típico (≤ ±3,0 % FS máximo)</td></tr>
-          <tr><td><strong>Tipo de alimentación</strong></td><td>12 V CD a 32 V CD (salida de corriente a 2 hilos) o 14 V CD a 32 V CD (salida de voltaje a 3 hilos)</td></tr>
-          <tr><td><strong>Señal de salida</strong></td><td>Analógica continua de 4–20 mA (lazo a 2 hilos) o 0–10 V CD (3 hilos)</td></tr>
-        </table>
-        
-        <h3 class="subtema">Ejemplo de aplicaciones en la industria</h3>
         <p class="texto">
-          Debido a su diseño robusto, bajo costo de mantenimiento e independencia respecto a cambios en la conductividad o constante dieléctrica del líquido, los sensores por flotador se utilizan ampliamente en el monitoreo de tanques de almacenamiento de agua potable y plantas de tratamiento de aguas residuales, control de nivel en depósitos de combustibles, aceites lubricantes y solventes en la industria petroquímica, así como en sistemas de dosificación y cisternas de proceso en la industria química y alimentaria (Lipták, 2003; Termosoluciones, s. f.).
+          En aplicaciones de control continuo opera habitualmente como transmisor de dos hilos alimentado por lazo con salida analógica estándar de 4 a 20 mA, lo que facilita su conexión directa a controladores lógicos programables (PLC) o indicadores de tablero sin requerir calibración con líquido en campo (Intempco, s. f.; Lipták, 2003).
         </p>
+
+        <h3 class="subtema">Hoja de datos (Modelo comercial: Intempco Serie LFT01 — Transmisor continuo por flotador)</h3>
+        <p class="texto">
+          Para esta sección se tomó como referencia el transmisor de nivel continuo por flotador Intempco Serie LFT01, diseñado con vástago en acero inoxidable 316 y cadena interna de interruptores magnéticos <em>reed</em> para monitoreo continuo en tanques industriales (Intempco, s. f.).
+        </p>
+        <table class="datasheet-table">
+          <thead>
+            <tr>
+              <th>Parámetro</th>
+              <th>Especificación (Intempco Serie LFT01)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Rango de medición</strong></td>
+              <td>De 0,15 m (6 in) hasta 2,44 m (96 in) de longitud de vástago</td>
+            </tr>
+            <tr>
+              <td><strong>Sensibilidad / Resolución</strong></td>
+              <td>Resolución discreta de 6,35 mm (0,25 in) o 12,7 mm (0,50 in) según el paso de los interruptores <em>reed</em></td>
+            </tr>
+            <tr>
+              <td><strong>Error / Precisión</strong></td>
+              <td>≤ ±1,5 % del alcance total (FS) típico (≤ ±3,0 % FS máximo)</td>
+            </tr>
+            <tr>
+              <td><strong>Temperatura de proceso</strong></td>
+              <td>-40 °C a +125 °C (versión estándar con flotador de acero inoxidable 316 o Buna-N)</td>
+            </tr>
+            <tr>
+              <td><strong>Presión máxima de operación</strong></td>
+              <td>Hasta 20,7 bar (300 psi) con flotador de acero inoxidable 316</td>
+            </tr>
+            <tr>
+              <td><strong>Grado de protección</strong></td>
+              <td>NEMA 4X / IP65 en cabezal de conexiones</td>
+            </tr>
+            <tr>
+              <td><strong>Conexiones a proceso</strong></td>
+              <td>Rosca macho de 2&quot; NPT o bridas estándar ANSI</td>
+            </tr>
+            <tr>
+              <td><strong>Tipo de alimentación</strong></td>
+              <td>12 V CD a 32 V CD (lazo de corriente a 2 hilos) o 14 V CD a 32 V CD (salida de voltaje a 3 hilos)</td>
+            </tr>
+            <tr>
+              <td><strong>Señal de salida</strong></td>
+              <td>Analógica continua de 4–20 mA (2 hilos) o 0–10 V CD (3 hilos)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="texto">
+          <strong>Notas de montaje:</strong> El sensor debe instalarse en posición vertical en una zona alejada de las boquillas de llenado directo o agitadores para evitar oscilaciones bruscas y desgaste prematuro del flotador sobre el tubo guía. En tanques con turbulencia elevada se recomienda instalar un tubo tranquilizador perforado alrededor de la sonda (Creus Solé, 2011; Intempco, s. f.).
+        </p>
+
+        <h3 class="subtema">Ejemplo de aplicaciones en la industria</h3>
+        <ul class="lista-wiki">
+          <li><strong>Tratamiento de agua y saneamiento:</strong> Control automático de arranque y paro de bombas en cisternas, cárcamos de bombeo y tanques de agua potable (Termosoluciones, s. f.).</li>
+          <li><strong>Petroquímica y combustibles:</strong> Medición continua de inventario en depósitos de diésel, aceites hidráulicos, lubricantes y solventes orgánicos (Lipták, 2003; Termosoluciones, s. f.).</li>
+          <li><strong>Industria química:</strong> Monitoreo de tanques de almacenamiento y dosificación de reactivos utilizando flotadores de PTFE o acero inoxidable 316 resistentes a la corrosión (Creus Solé, 2011; Intempco, s. f.).</li>
+          <li><strong>Industria alimentaria y farmacéutica:</strong> Control de nivel en tanques de proceso y sistemas de lavado limpio (CIP) con acabados sanitarios (Termosoluciones, s. f.).</li>
+          <li><strong>Generación de energía y calderas:</strong> Supervisión de nivel en tanques de condensados, torres de enfriamiento y depósitos de agua de alimentación (Lipták, 2003).</li>
+        </ul>
+
+        <h3 class="subtema">Balance de ventajas y limitaciones</h3>
+        <table class="datasheet-table">
+          <thead>
+            <tr>
+              <th>Ventajas principales</th>
+              <th>Limitaciones y cuidados</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Independencia eléctrica del fluido:</strong> Funciona igual con líquidos conductores o dieléctricos (aceites, agua desmineralizada, hidrocarburos).</td>
+              <td><strong>Contacto directo y desgaste mecánico:</strong> Al tener partes móviles sumergidas, requiere inspección periódica frente a fricción o fatiga.</td>
+            </tr>
+            <tr>
+              <td><strong>Bajo costo y facilidad de instalación:</strong> No exige calibración compleja en campo y su puesta en marcha es inmediata.</td>
+              <td><strong>Sensible a fluidos viscosos o con sólidos:</strong> Lodos, resinas o incrustaciones pueden atascar el flotador en el tubo guía.</td>
+            </tr>
+            <tr>
+              <td><strong>Inmunidad a espuma y vapores:</strong> La espuma superficial no afecta la flotación real del elemento primario sobre el líquido.</td>
+              <td><strong>Dependencia de la densidad:</strong> Si cambia drásticamente la gravedad específica del líquido por temperatura, varía ligeramente el calado del flotador.</td>
+            </tr>
+            <tr>
+              <td><strong>Salida estándar directa:</strong> Entrega señal de 4–20 mA o conmutación directa sin electrónica sofisticada.</td>
+              <td><strong>Limitación en longitud:</strong> Las sondas rígidas suelen limitarse a tanques de altura baja o media (típicamente menores a 3–4 m).</td>
+            </tr>
+          </tbody>
+        </table>
       </section>
 
       <!-- *******************************************************************
@@ -366,13 +500,29 @@
            ******************************************************************* -->
       <section id="sensor2" class="card">
         <h2 class="titulo-tema">2. Sensor de Nivel Ultrasónico (Integrante 2)</h2>
-        
-        <h3 class="subtema">Funcionamiento</h3>
+
+        <h3 class="subtema">Introducción y definición</h3>
         <p class="texto">
-          El sensor de nivel ultrasónico es un instrumento de medición sin contacto que opera bajo el principio de tiempo de vuelo (<em>Time of Flight</em>, ToF) mediante la emisión y recepción de ondas acústicas de alta frecuencia, generalmente superiores a 20 kHz e imperceptibles para el oído humano (Creus Solé, 2011; Microsonic, s. f.). El transductor piezoeléctrico montado en la parte superior del tanque emite un pulso ultrasónico dirigido verticalmente hacia la superficie del líquido o sólido; al encontrar el cambio brusco de densidad e impedancia acústica entre el aire y el medio almacenado, la onda se refleja como un eco de retorno hacia el mismo elemento sensor (Dunn, 2006; Microsonic, s. f.).
+          Un sensor de nivel ultrasónico es un instrumento electrónico de medición continua sin contacto que determina la altura de líquidos, lodos o sólidos granulados dentro de un tanque o silo mediante la emisión de ondas acústicas de alta frecuencia (Creus Solé, 2011; Microsonic, s. f.).
         </p>
         <p class="texto">
-          La electrónica interna del instrumento mide el tiempo transcurrido (<em>t</em>) desde la emisión del pulso hasta la detección del eco (Creus Solé, 2011; Metrolog, s. f.). Conociendo la velocidad de propagación del sonido en el aire (<em>c</em> ≈ 343 m/s a 20 °C, valor que el sensor corrige automáticamente mediante una sonda de temperatura integrada), la distancia (<em>d</em>) entre la cara del transductor y la superficie del producto se determina mediante la ecuación:
+          Al instalarse en la parte superior del recipiente sin tocar el material almacenado, elimina por completo problemas de corrosión, adherencia o contaminación del producto, convirtiéndose en una solución estándar para fluidos agresivos o aplicaciones sanitarias (Lipták, 2003; Metrolog, s. f.).
+        </p>
+        <p class="texto">
+          A diferencia del radar que emplea ondas electromagnéticas, el sensor ultrasónico utiliza ondas mecánicas de presión que requieren un medio gaseoso (habitualmente aire) para propagarse hasta la superficie del producto y regresar hacia el transductor (Dunn, 2006; Microsonic, s. f.).
+        </p>
+
+        <figure class="imagen-wiki">
+          <img src="https://via.placeholder.com/500x250?text=Sensor+Ultrasonico+Comercial" alt="Transmisor de nivel ultrasónico Metrolog Serie ULS">
+          <figcaption class="pie-imagen">Figura 3. Transmisor de nivel ultrasónico sin contacto (modelo de referencia Metrolog Serie ULS).</figcaption>
+        </figure>
+
+        <h3 class="subtema">Funcionamiento</h3>
+        <p class="texto">
+          El principio de operación se basa en la medición del tiempo de vuelo (<em>Time of Flight</em>, ToF) de pulsos acústicos emitidos por un cristal piezoeléctrico excitado eléctricamente a frecuencias superiores a 20 kHz, fuera del rango audible humano (Creus Solé, 2011; Microsonic, s. f.). Cuando el haz ultrasónico incide sobre la superficie del líquido o sólido, la diferencia de impedancia acústica entre el aire y el medio provoca la reflexión de un eco hacia el mismo transductor, que conmuta a modo receptor (Dunn, 2006).
+        </p>
+        <p class="texto">
+          El microprocesador interno cronometra el intervalo de tiempo (<em>t</em>) transcurrido entre la emisión del pulso y la recepción del eco. Conociendo la velocidad del sonido en el aire (<em>c</em> ≈ 343 m/s a 20 °C), la distancia (<em>d</em>) entre la cara del sensor y la superficie del material se calcula mediante la ecuación:
         </p>
         <div class="ecuacion-box">
           <div class="ecuacion-math">
@@ -391,37 +541,145 @@
               </mrow>
             </math>
           </div>
-          <span class="ecuacion-num">(1)</span>
+          <span class="ecuacion-num">(2)</span>
         </div>
         <p class="texto">
-          Restando esta distancia (<em>d</em>) a la altura total conocida del recipiente (<em>H</em>), el transmisor calcula el nivel real del material (<em>L</em> = <em>H</em> − <em>d</em>), considerando siempre una pequeña distancia mínima cercana al sensor denominada zona muerta o zona ciega donde el transductor no puede recibir ecos (Creus Solé, 2011; Microsonic, s. f.).
+          Dado que la velocidad del sonido en un gas varía significativamente con la temperatura ambiente (aproximadamente 0,6 m/s por cada °C), los transmisores industriales incorporan un sensor interno de temperatura para compensar continuamente el valor de <em>c</em> y mantener la exactitud (Creus Solé, 2011; Microsonic, s. f.). Una vez obtenida la distancia <em>d</em>, el nivel del producto (<em>L</em>) se obtiene restándola de la altura total configurada del tanque (<em>H</em>):
         </p>
-        
-        <!-- EDITAR IMAGEN: Reemplaza el enlace dentro de src="..." -->
+        <div class="ecuacion-box">
+          <div class="ecuacion-math">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+              <mrow>
+                <mi>L</mi>
+                <mo>=</mo>
+                <mi>H</mi>
+                <mo>&#x2212;</mo>
+                <mi>d</mi>
+              </mrow>
+            </math>
+          </div>
+          <span class="ecuacion-num">(3)</span>
+        </div>
+        <p class="texto">
+          Todo transductor ultrasónico presenta una distancia mínima frontal denominada <strong>zona muerta o zona ciega</strong>, correspondiente al tiempo en que el cristal piezoeléctrico sigue vibrando tras emitir el pulso y no puede detectar ecos de retorno (Microsonic, s. f.). Según su diseño constructivo, se distinguen dos configuraciones habituales:
+        </p>
+        <ul class="lista-wiki">
+          <li>
+            <strong>Sensores ultrasónicos compactos (integrados):</strong> Alojan el transductor piezoeléctrico y la electrónica de procesamiento en una sola carcasa roscada instalada en la boquilla superior del tanque (Metrolog, s. f.).
+          </li>
+          <li>
+            <strong>Sistemas ultrasónicos separados (transductor + controlador remoto):</strong> Separan la cabeza acústica del módulo electrónico indicador, ideales para ambientes con vibración o acceso difícil en la parte superior del recipiente (Lipták, 2003).
+          </li>
+        </ul>
+
         <figure class="imagen-wiki">
-          <img src="https://via.placeholder.com/500x250?text=Diagrama+Sensor+Ultrasonico" alt="Sensor ultrasónico">
-          <figcaption class="pie-imagen">Figura 2. Esquema de medición de nivel sin contacto mediante tiempo de vuelo ultrasónico.</figcaption>
+          <img src="https://via.placeholder.com/500x250?text=Diagrama+Medicion+Ultrasonica" alt="Esquema de medición de nivel por ultrasonido">
+          <figcaption class="pie-imagen">Figura 4. Esquema de medición de nivel sin contacto mediante tiempo de vuelo ultrasónico y zona muerta.</figcaption>
         </figure>
-        
+
         <h3 class="subtema">Tipo de sensor</h3>
         <p class="texto">
-          Electrónico (transductor piezoeléctrico de medición continua sin contacto con procesamiento digital de eco) (Creus Solé, 2011; Lipták, 2003).
+          El sensor de nivel ultrasónico es un sensor electrónico activo de medición sin contacto, ya que transforma energía eléctrica en ondas mecánicas de ultrasonido mediante efecto piezoeléctrico inverso y convierte el eco recibido nuevamente en una señal eléctrica procesable (Creus Solé, 2011; Dunn, 2006).
         </p>
-        
-        <h3 class="subtema">Hoja de datos (Modelo comercial: Transmisor de nivel ultrasónico Metrolog Serie ULS)</h3>
-        <table class="datasheet-table">
-          <tr><th>Parámetro</th><th>Especificación</th></tr>
-          <tr><td><strong>Rango</strong></td><td>De 0,4 m hasta 9,0 m (según versión del transductor; zona ciega mínima de 0,4 m)</td></tr>
-          <tr><td><strong>Sensibilidad</strong></td><td>Resolución mínima de 1 mm</td></tr>
-          <tr><td><strong>Error / Precisión</strong></td><td>±0,2 % del alcance máximo (FS)</td></tr>
-          <tr><td><strong>Tipo de alimentación</strong></td><td>16 V CD a 30 V CD</td></tr>
-          <tr><td><strong>Señal de salida</strong></td><td>Analógica continua de 4–20 mA o 0–10 V CD (con opción digital RS-485)</td></tr>
-        </table>
-        
-        <h3 class="subtema">Ejemplo de aplicaciones en la industria</h3>
         <p class="texto">
-          Al operar sin contacto físico con el medio, este sensor evita problemas de corrosión, adherencia o contaminación del producto, por lo que se emplea ampliamente en plantas de tratamiento de aguas residuales, estaciones de bombeo y canales abiertos, así como en el monitoreo de tanques de almacenamiento de ácidos, álcalis y productos químicos agresivos, depósitos de agua potable en la industria alimentaria y control de inventario en silos de almacenamiento de granos o materiales granulados (Lipták, 2003; Metrolog, s. f.).
+          En entornos industriales entrega señales normalizadas de 4 a 20 mA, 0 a 10 V CD o comunicación digital RS-485 para su integración en sistemas SCADA y lazos de control automático (Metrolog, s. f.).
         </p>
+
+        <h3 class="subtema">Hoja de datos (Modelo comercial: Metrolog Serie ULS — Transmisor de nivel ultrasónico)</h3>
+        <p class="texto">
+          Para esta sección se tomó como referencia el transmisor ultrasónico compacto Metrolog Serie ULS, equipado con transductor encapsulado de alta resistencia química y compensación automática de temperatura integrada (Metrolog, s. f.).
+        </p>
+        <table class="datasheet-table">
+          <thead>
+            <tr>
+              <th>Parámetro</th>
+              <th>Especificación (Metrolog Serie ULS)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Rango de medición</strong></td>
+              <td>De 0,4 m hasta 9,0 m (según modelo; zona ciega mínima de 0,4 m)</td>
+            </tr>
+            <tr>
+              <td><strong>Sensibilidad / Resolución</strong></td>
+              <td>Resolución mínima de 1 mm</td>
+            </tr>
+            <tr>
+              <td><strong>Error / Precisión</strong></td>
+              <td>±0,2 % del alcance máximo (FS)</td>
+            </tr>
+            <tr>
+              <td><strong>Frecuencia de operación</strong></td>
+              <td>40 kHz a 75 kHz (según el alcance del transductor)</td>
+            </tr>
+            <tr>
+              <td><strong>Temperatura de proceso</strong></td>
+              <td>-20 °C a +70 °C (con compensación térmica automática integrada)</td>
+            </tr>
+            <tr>
+              <td><strong>Presión de proceso</strong></td>
+              <td>Presión atmosférica (0,8 bar a 1,1 bar abs.)</td>
+            </tr>
+            <tr>
+              <td><strong>Grado de protección</strong></td>
+              <td>IP67 / IP68 (carcasa sellada en PVDF / PP resistente a químicos)</td>
+            </tr>
+            <tr>
+              <td><strong>Conexiones a proceso</strong></td>
+              <td>Rosca G 2&quot; o 2&quot; NPT</td>
+            </tr>
+            <tr>
+              <td><strong>Tipo de alimentación</strong></td>
+              <td>16 V CD a 30 V CD</td>
+            </tr>
+            <tr>
+              <td><strong>Señal de salida y comunicación</strong></td>
+              <td>Analógica continua de 4–20 mA o 0–10 V CD, con interfaz digital RS-485</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="texto">
+          <strong>Notas de montaje:</strong> El transductor debe montarse completamente perpendicular a la superficie del líquido y alejado de las paredes del tanque para que el cono acústico no golpee refuerzos internos, escaleras o el chorro de llenado. Además, debe garantizarse que el nivel máximo del producto nunca invada la zona muerta de 0,4 m frente al sensor (Microsonic, s. f.; Metrolog, s. f.).
+        </p>
+
+        <h3 class="subtema">Ejemplo de aplicaciones en la industria</h3>
+        <ul class="lista-wiki">
+          <li><strong>Agua y aguas residuales:</strong> Medición de nivel en canales abiertos Parshall, cárcamos de bombeo, pozos y tanques de sedimentación (Lipták, 2003; Metrolog, s. f.).</li>
+          <li><strong>Industria química:</strong> Control de nivel sin contacto en tanques de almacenamiento de ácidos corrosivos, sosa cáustica e hipoclorito donde los sensores sumergibles se dañarían (Metrolog, s. f.).</li>
+          <li><strong>Industria alimentaria y bebidas:</strong> Monitoreo higiénico en depósitos de agua purificada, jarabes y tanques de proceso sin riesgo de contaminación (Microsonic, s. f.).</li>
+          <li><strong>Sólidos a granel y agricultura:</strong> Medición de nivel en silos de almacenamiento de granos, pellets plásticos y agregados ligeros sin polvo excesivo (Lipták, 2003).</li>
+          <li><strong>Sistemas hidráulicos y canales pluviales:</strong> Monitoreo de tirante hidráulico en presas, ríos y plantas potabilizadoras (Creus Solé, 2011).</li>
+        </ul>
+
+        <h3 class="subtema">Balance de ventajas y limitaciones</h3>
+        <table class="datasheet-table">
+          <thead>
+            <tr>
+              <th>Ventajas principales</th>
+              <th>Limitaciones y cuidados</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Medición 100 % sin contacto:</strong> No sufre desgaste mecánico, incrustaciones ni ataque químico directo por el líquido.</td>
+              <td><strong>No apto para vacío ni alta presión:</strong> Al ser ondas acústicas mecánicas, no se propagan en el vacío ni soportan presiones elevadas.</td>
+            </tr>
+            <tr>
+              <td><strong>Buena relación costo-beneficio:</strong> Más económico que el radar sin contacto para tanques abiertos o a presión atmosférica.</td>
+              <td><strong>Sensible a espuma, vapores y polvo denso:</strong> La espuma absorbe el eco acústico y los vapores alteran la velocidad del sonido.</td>
+            </tr>
+            <tr>
+              <td><strong>Alta resolución y linealidad:</strong> Alcanza resoluciones de 1 mm independientes de la densidad o conductividad del fluido.</td>
+              <td><strong>Existencia de zona muerta:</strong> Requiere una distancia mínima libre (0,25 a 0,5 m) frente a la cara del transductor.</td>
+            </tr>
+            <tr>
+              <td><strong>Fácil configuración:</strong> Permite ajustar el rango vacío/lleno y filtrar ecos falsos mediante programación electrónica.</td>
+              <td><strong>Dependencia térmica del medio gaseoso:</strong> Gradientes fuertes de temperatura en el espacio de vapor reducen la precisión de lectura.</td>
+            </tr>
+          </tbody>
+        </table>
       </section>
 
       <!-- *******************************************************************
@@ -754,6 +1012,8 @@
   <li>VEGA Grieshaber KG. (2022). Instrucciones de servicio: VEGAPULS 6X - De dos hilos 4 ... 20 mA/HART (66190-ES-220201).</li>
 
   <li>VEGA Grieshaber KG. (s. f.-a). Data sheet VEGAPULS 6X: Sensor de radar para la medición continua de nivel de líquidos y sólidos a granel (66414-ES).</li>
+
+  <li>WIKA. (s. f.). <em>Float switch, Model RLS-3000</em> [Hoja de datos]. https://www.wika.com/media/Data-sheets/Level/Float-switches/ds_lm5006_en_co.pdf</li>
 </ul>
       </section>
 
