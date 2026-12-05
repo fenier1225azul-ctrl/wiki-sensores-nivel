@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Título que aparece en la pestaña del navegador -->
+  <title>Wiki: 3.4 Sensores de Nivel</title>
+
+  <!-- =====================================================================
+       SECCIÓN DE ESTILOS (CSS)
+       Aquí se definen colores, márgenes y los tamaños exactos de letra Arial
+       que pidió el profesor. No necesitas modificar nada aquí a menos que
+       quieras cambiar algún color.
+       ===================================================================== -->
+  <style>
+    /* Configuración general: obliga a que todo el sitio use letra Arial */
+    * {
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* Desplazamiento suave al hacer clic en los enlaces del menú lateral */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Color de fondo general de la página */
+    body {
+      margin: 0;
+      background-color: #f4f6f9;
+      color: #1f2937;
+    }
+
+    /* Contenedor principal que divide el menú izquierdo y el contenido derecho */
+    .wiki-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Estilos de la barra lateral fija (Menú de navegación) */
+    .sidebar {
+      width: 260px;
+      background-color: #003b5c; /* Azul institucional */
+      color: #ffffff;
+      position: fixed;
+      height: 100vh;
+      padding: 20px 15px;
+      overflow-y: auto;
+    }
+
+    .wiki-logo {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      padding-bottom: 15px;
+      margin-bottom: 15px;
+    }
+
+    .wiki-logo span {
+      display: block;
+      font-weight: bold;
+      font-size: 13pt;
+      letter-spacing: 0.5px;
+    }
+
+    .wiki-logo small {
+      color: #93c5fd;
+      font-size: 10pt;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar li {
+      margin-bottom: 8px;
+    }
+
+    .sidebar a {
+      display: block;
+      color: #e5e7eb;
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 11pt;
+      transition: background 0.2s;
+    }
+
+    .sidebar a:hover {
+      background-color: #005582;
+      color: #ffffff;
+    }
+
+    /* Estilos del área derecha donde va toda la información */
+    .content {
+      margin-left: 260px;
+      padding: 30px;
+      width: calc(100% - 260px);
+      max-width: 1000px;
+    }
+
+    /* Tarjetas blancas que separan la portada y cada sensor */
+    .card {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 25px 30px;
+      margin-bottom: 25px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    }
+
+    .portada-box {
+      border-top: 6px solid #003b5c;
+    }
+
+    /* RÚBRICA: Títulos de temas -> Arial 14pt en negritas */
+    .titulo-tema {
+      font-family: Arial, sans-serif;
+      font-size: 14pt;
+      font-weight: bold;
+      color: #003b5c;
+      margin-top: 0;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 6px;
+    }
+
+    /* RÚBRICA: Subtemas -> Arial 12pt en negritas */
+    .subtema {
+      font-family: Arial, sans-serif;
+      font-size: 12pt;
+      font-weight: bold;
+      color: #111827;
+      margin-top: 18px;
+      margin-bottom: 8px;
+    }
+
+    /* RÚBRICA: Texto normal -> Arial 12pt */
+    .texto, .datos-portada p, .datos-portada li, .lista-apa li {
+      font-family: Arial, sans-serif;
+      font-size: 12pt;
+      line-height: 1.5;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    /* RÚBRICA: Nombre de pie de imagen -> Arial 10pt */
+    .pie-imagen {
+      font-family: Arial, sans-serif;
+      font-size: 10pt;
+      color: #4b5563;
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    /* Contenedor centrado para las imágenes */
+    .imagen-wiki {
+      margin: 15px 0;
+      text-align: center;
+      background: #f9fafb;
+      padding: 12px;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+    }
+
+    /* RÚBRICA: Tamaño de imagen ajustado a su resolución sin deformarse */
+    .imagen-wiki img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    /* Estilos de las tablas de Hoja de Datos */
+    .datasheet-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 15px 0;
+      font-size: 12pt;
+    }
+
+    .datasheet-table th, .datasheet-table td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      text-align: left;
+    }
+
+    .datasheet-table th {
+      background-color: #f1f5f9;
+      font-weight: bold;
+    }
+
+    /* Sangría francesa para las referencias en formato APA */
+    .lista-apa li {
+      padding-left: 25px;
+      text-indent: -25px;
+    }
+
+    /* Adaptación automática para celulares o pantallas pequeñas */
+    @media (max-width: 768px) {
+      .wiki-layout {
+        flex-direction: column;
+      }
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+      }
+      .content {
+        margin-left: 0;
+        width: 100%;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wiki-layout">
+
+    <!-- =====================================================================
+         MENÚ LATERAL DE NAVEGACIÓN
+         Si cambian el nombre de algún sensor, actualicen también el texto aquí
+         dentro de las etiquetas <a>...</a>.
+         ===================================================================== -->
+    <nav class="sidebar">
+      <div class="wiki-logo">
+        <span>WIKI DE INGENIERÍA</span>
+        <small>Tema 3.4: Sensores de Nivel</small>
+      </div>
+      <ul>
+        <li><a href="#portada">Portada e Introducción</a></li>
+        <li><a href="#sensor1">1. Sensor por Flotador</a></li>
+        <li><a href="#sensor2">2. Sensor Ultrasónico</a></li>
+        <li><a href="#sensor3">3. Sensor Capacitivo</a></li>
+        <li><a href="#sensor4">4. Sensor por Radar</a></li>
+        <li><a href="#sensor5">5. Sensor Hidrostático</a></li>
+        <li><a href="#bibliografia">Bibliografía (APA)</a></li>
+      </ul>
+    </nav>
+
+    <!-- =====================================================================
+         CONTENIDO PRINCIPAL DE LA WIKI
+         A partir de aquí va toda la información visible de su investigación.
+         ===================================================================== -->
+    <main class="content">
+
+      <!-- *******************************************************************
+           SECCIÓN 0: PORTADA E INTRODUCCIÓN
+           ******************************************************************* -->
+      <section id="portada" class="card portada-box">
+        <h1 class="titulo-tema">3.4 Sensores de Nivel</h1>
+        
+        <div class="datos-portada">
+          <p><strong>Institución educativa:</strong> Benemérita Universidad Autónoma de Puebla (BUAP)</p>
+          <!-- EDITAR: Escribe el nombre exacto de tu materia -->
+          <p><strong>Materia:</strong> [Escribe aquí el nombre de la materia]</p>
+          
+          <p><strong>Alumnos desarrolladores:</strong></p>
+          <!-- EDITAR: Escribe los nombres completos de los 5 integrantes del equipo -->
+          <ul>
+            <li>Fernanda Zoe Rodríguez Hernández</li>
+            <li>Integrante 2</li>
+            <li>Integrante 3</li>
+            <li>Integrante 4</li>
+            <li>Integrante 5</li>
+          </ul>
+          
+          <!-- EDITAR: Verifica si tu periodo es Otoño 2026 o Primavera 2026 -->
+          <p><strong>Ciclo escolar / Periodo:</strong> Otoño 2026</p>
+        </div>
+
+        <hr>
+
+        <!-- Marco conceptual general del tema 3.4 -->
+        <h2 class="subtema">Introducción / Marco Conceptual</h2>
+        <p class="texto">
+          La medición de nivel consiste en determinar la altura o el volumen que ocupa un líquido o un sólido granular dentro de un tanque, silo o recipiente. En los procesos industriales, el control de nivel es crítico tanto para garantizar la continuidad de la operación y la calidad del producto como para prevenir derrames, sobrepresiones o daños en bombas y equipos.
+        </p>
+      </section>
+
+      <!-- *******************************************************************
+           SECCIÓN 1: SENSOR DEL INTEGRANTE 1
+           ******************************************************************* -->
+      <section id="sensor1" class="card">
+        <!-- EDITAR: Título del sensor y nombre del integrante que lo investigó -->
+        <h2 class="titulo-tema">1. Sensor de Nivel por Flotador (Integrante 1)</h2>
+        
+        <h3 class="subtema">Funcionamiento</h3>
+        <!-- EDITAR: Redacta aquí cómo funciona este sensor -->
+        <p class="texto">Explica aquí el principio físico con el que opera el sensor.</p>
+        
+        <!-- EDITAR IMAGEN: Pega el enlace de la imagen dentro de src="..." y ajusta el pie de figura -->
+        <figure class="imagen-wiki">
+          <img src="https://via.placeholder.com/500x250?text=Diagrama+Sensor+Flotador" alt="Diagrama sensor de flotador">
+          <figcaption class="pie-imagen">Figura 1. Principio de funcionamiento de un sensor de nivel por flotador.</figcaption>
+        </figure>
+        
+        <h3 class="subtema">Tipo de sensor</h3>
+        <!-- EDITAR: Indica si es mecánico, electrónico o electromecánico -->
+        <p class="texto">Mecánico / Electromecánico.</p>
+        
+        <!-- EDITAR: Escribe la marca y modelo real de la hoja de datos consultada -->
+        <h3 class="subtema">Hoja de datos (Modelo comercial: [Marca y Modelo])</h3>
+        <table class="datasheet-table">
+          <tr><th>Parámetro</th><th>Especificación</th></tr>
+          <!-- EDITAR: Reemplaza cada guion (-) con el dato real del fabricante -->
+          <tr><td><strong>Rango</strong></td><td>-</td></tr>
+          <tr><td><strong>Sensibilidad</strong></td><td>-</td></tr>
+          <tr><td><strong>Error / Precisión</strong></td><td>-</td></tr>
+          <tr><td><strong>Tipo de alimentación</strong></td><td>-</td></tr>
+          <tr><td><strong>Señal de salida</strong></td><td>-</td></tr>
+        </table>
+        
+        <h3 class="subtema">Ejemplo de aplicaciones en la industria</h3>
+        <!-- EDITAR: Describe casos reales donde se usa este sensor -->
+        <p class="texto">Describe aquí las aplicaciones industriales.</p>
+      </section>
+
+      <!-- *******************************************************************
+           SECCIÓN 2: SENSOR DEL INTEGRANTE 2
+           ******************************************************************* -->
+      <section id="sensor2" class="card">
+        <!-- EDITAR: Título del sensor y nombre del integrante 2 -->
+        <h2 class="titulo-tema">2. Sensor de Nivel Ultrasónico (Integrante 2)</h2>
+        
+        <h3 class="subtema">Funcionamiento</h3>
+        <!-- EDITAR: Explicación del funcionamiento -->
+        <p class="texto">Explica aquí el funcionamiento.</p>
+        
+        <!-- EDITAR IMAGEN: Reemplaza el enlace dentro de src="..." -->
+        <figure class="imagen-wiki">
+          <img src="https://via.placeholder.com/500x250?text=Diagrama+Sensor+Ultrasonico" alt="Sensor ultrasónico">
+          <figcaption class="pie-imagen">Figura 2. Esquema de medición de nivel por ultrasonido.</figcaption>
+        </figure>
+        
+        <h3 class="subtema">Tipo de sensor</h3>
+        <p class="texto">Electrónico.</p>
+        
+        <!-- EDITAR: Marca, modelo y datos reales de la tabla -->
+        <h3 class="subtema">Hoja de datos (Modelo comercial: [Marca y Modelo])</h3>
+        <table class="datasheet-table">
+          <tr><th>Parámetro</th><th>Especificación</th></tr>
+          <tr><td><strong>Rango</strong></td><td>-</td></tr>
+          <tr><td><strong>Sensibilidad</strong></td><td>-</td></tr>
+          <tr><td><strong>Error / Precisión</strong></td><td>-</td></tr>
+          <tr><td><strong>Tipo de alimentación</strong></td><td>-</td></tr>
+          <tr><td><strong>Señal de salida</strong></td><td>-</td></tr>
+        </table>
+        
+        <h3 class="subtema">Ejemplo de aplicaciones en la industria</h3>
+        <p class="texto">Describe aquí las aplicaciones industriales.</p>
+      </section>
+
+      <!-- *******************************************************************
+           SECCIÓN 3: SENSOR DEL INTEGRANTE 3
+           ******************************************************************* -->
+      <section id="sensor3" class="card">
+        <!-- EDITAR: Título del sensor y nombre del integrante 3 -->
+        <h2 class="titulo-tema">3. Sensor de Nivel Capacitivo (Integrante 3)</h2>
+        
+        <h3 class="subtema">Funcionamiento</h3>
+        <!-- EDITAR: Explicación del funcionamiento -->
+        <p class="texto">Explica aquí el funcionamiento.</p>
+        
+        <!-- EDITAR IMAGEN: Reemplaza el enlace dentro de src="..." -->
+        <figure class="imagen-wiki">
+          <img src="https://via.placeholder.com/500x250?text=Diagrama+Sensor+Capacitivo" alt="Sensor capacitivo">
+          <figcaption class="pie-imagen">Figura 3. Sonda capacitiva instalada en un depósito industrial.</figcaption>
+        </figure>
+        
+        <h3 class="subtema">Tipo de sensor</h3>
+        <p class="texto">Electrónico.</p>
+        
+        <!-- EDITAR: Marca, modelo y datos reales de la tabla -->
+        <h3 class="subtema">Hoja de datos (Modelo comercial: [Marca y Modelo])</h3>
+        <table class="datasheet-table">
+          <tr><th>Parámetro</th><th>Especificación</th></tr>
+          <tr><td><strong>Rango</strong></td><td>-</td></tr>
+          <tr><td><strong>Sensibilidad</strong></td><td>-</td></tr>
+          <tr><td><strong>Error / Precisión</strong></td><td>-</td></tr>
+          <tr><td><strong>Tipo de alimentación</strong></td><td>-</td></tr>
+          <tr><td><strong>Señal de salida</strong></td><td>-</td></tr>
+        </table>
+        
+        <h3 class="subtema">Ejemplo de aplicaciones en la industria</h3>
+        <p class="texto">Describe aquí las aplicaciones industriales.</p>
+      </section>
+
+      <!-- *******************************************************************
+           SECCIÓN 4: SENSOR DEL INTEGRANTE 4
+           ******************************************************************* -->
+      <section id="sensor4" class="card">
+        <!-- EDITAR: Título del sensor y nombre del integrante 4 -->
+        <h2 class="titulo-tema">4. Sensor de Nivel por Radar (Integrante 4)</h2>
+        
+        <h3 class="subtema">Funcionamiento</h3>
+        <!-- EDITAR: Explicación del funcionamiento -->
+        <p class="texto">Explica aquí el funcionamiento.</p>
+        
+        <!-- EDITAR IMAGEN: Reemplaza el enlace dentro de src="..." -->
+        <figure class="imagen-wiki">
+          <img src="https://via.placeholder.com/500x250?text=Diagrama+Sensor+Radar" alt="Sensor radar">
+          <figcaption class="pie-imagen">Figura 4. Transmisor de nivel por radar.</figcaption>
+        </figure>
+        
+        <h3 class="subtema">Tipo de sensor</h3>
+        <p class="texto">Electrónico.</p>
+        
+        <!-- EDITAR: Marca, modelo y datos reales de la tabla -->
+        <h3 class="subtema">Hoja de datos (Modelo comercial: [Marca y Modelo])</h3>
+        <table class="datasheet-table">
+          <tr><th>Parámetro</th><th>Especificación</th></tr>
+          <tr><td><strong>Rango</strong></td><td>-</td></tr>
+          <tr><td><strong>Sensibilidad</strong></td><td>-</td></tr>
+          <tr><td><strong>Error / Precisión</strong></td><td>-</td></tr>
+          <tr><td><strong>Tipo de alimentación</strong></td><td>-</td></tr>
+          <tr><td><strong>Señal de salida</strong></td><td>-</td></tr>
+        </table>
+        
+        <h3 class="subtema">Ejemplo de aplicaciones en la industria</h3>
+        <p class="texto">Describe aquí las aplicaciones industriales.</p>
+      </section>
+
+      <!-- *******************************************************************
+           SECCIÓN 5: SENSOR DEL INTEGRANTE 5
+           ******************************************************************* -->
+      <section id="sensor5" class="card">
+        <!-- EDITAR: Título del sensor y nombre del integrante 5 -->
+        <h2 class="titulo-tema">5. Sensor de Nivel Hidrostático (Integrante 5)</h2>
+        
+        <h3 class="subtema">Funcionamiento</h3>
+        <!-- EDITAR: Explicación del funcionamiento -->
+        <p class="texto">Explica aquí el funcionamiento.</p>
+        
+        <!-- EDITAR IMAGEN: Reemplaza el enlace dentro de src="..." -->
+        <figure class="imagen-wiki">
+          <img src="https://via.placeholder.com/500x250?text=Diagrama+Sensor+Hidrostatico" alt="Sensor hidrostático">
+          <figcaption class="pie-imagen">Figura 5. Sonda de presión hidrostática sumergible.</figcaption>
+        </figure>
+        
+        <h3 class="subtema">Tipo de sensor</h3>
+        <p class="texto">Electrónico / Piezorresistivo.</p>
+        
+        <!-- EDITAR: Marca, modelo y datos reales de la tabla -->
+        <h3 class="subtema">Hoja de datos (Modelo comercial: [Marca y Modelo])</h3>
+        <table class="datasheet-table">
+          <tr><th>Parámetro</th><th>Especificación</th></tr>
+          <tr><td><strong>Rango</strong></td><td>-</td></tr>
+          <tr><td><strong>Sensibilidad</strong></td><td>-</td></tr>
+          <tr><td><strong>Error / Precisión</strong></td><td>-</td></tr>
+          <tr><td><strong>Tipo de alimentación</strong></td><td>-</td></tr>
+          <tr><td><strong>Señal de salida</strong></td><td>-</td></tr>
+        </table>
+        
+        <h3 class="subtema">Ejemplo de aplicaciones en la industria</h3>
+        <p class="texto">Describe aquí las aplicaciones industriales.</p>
+      </section>
+
+      <!-- *******************************************************************
+           SECCIÓN 6: BIBLIOGRAFÍA EN FORMATO APA
+           Cada integrante debe agregar aquí la referencia de la hoja de datos
+           y libros/sitios que consultó usando una etiqueta <li>...</li>.
+           ******************************************************************* -->
+      <section id="bibliografia" class="card">
+        <h2 class="titulo-tema">Bibliografía (Formato APA)</h2>
+        <ul class="lista-apa">
+          <!-- Ejemplo de referencia de libro en APA 7.ª edición -->
+          <li>Creus Solé, A. (2011). <em>Instrumentación industrial</em> (8.ª ed.). Alfaomega.</li>
+          
+          <!-- EDITAR: Copia y pega la línea de abajo por cada nueva referencia APA -->
+          <li>[Agrega aquí las referencias de tus hojas de datos y libros en formato APA 7.ª edición].</li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>
