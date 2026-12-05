@@ -402,33 +402,33 @@
        <h3 class="subtema">Introducción y definición</h3>
 
 <p class="texto">
-  Un sensor de nivel por radar se utiliza para medir la cantidad de líquido o material sólido almacenado dentro de un tanque o silo sin necesidad de entrar en contacto con él. Su funcionamiento se basa en la emisión de ondas electromagnéticas de microondas que viajan hasta la superficie del producto y regresan al sensor después de reflejarse. A partir del tiempo que tarda la señal en regresar o de la variación de su frecuencia, el equipo calcula la distancia entre la antena y la superficie del material (VEGA Grieshaber KG [VEGA], 2023).
+  Un sensor de nivel por radar se utiliza para medir la cantidad de líquido o material sólido almacenado dentro de un tanque o silo sin necesidad de entrar en contacto con él. Su funcionamiento se basa en la emisión de ondas electromagnéticas de microondas que viajan hasta la superficie del producto y regresan al sensor después de reflejarse. A partir del tiempo que tarda la señal en regresar o de la variación de su frecuencia, el equipo calcula la distancia entre la antena y la superficie del material (Creus Solé, 2011; Emerson, 2012).
 </p>
 
 <p class="texto">
-  Una vez obtenida esta distancia, el sistema la compara con las dimensiones previamente configuradas del tanque para determinar el nivel de llenado o el porcentaje ocupado (Emerson, s. f.-b).
+  Una vez obtenida esta distancia, el sistema la compara con las dimensiones previamente configuradas del tanque para determinar el nivel de llenado o el porcentaje ocupado (Creus Solé, 2011).
 </p>
 
 <p class="texto">
-  En los procesos industriales existen sistemas de medición continua y sistemas de detección puntual. Los sensores de radar pertenecen a la medición continua, ya que proporcionan información constante del nivel del producto. Una de sus principales ventajas es que las ondas de microondas no se ven afectadas significativamente por factores como vapor, cambios de temperatura, presión o turbulencias, lo que permite obtener mediciones confiables en condiciones donde otras tecnologías presentan dificultades (Emerson, s. f.-a).
+  En los procesos industriales existen sistemas de medición continua y sistemas de detección puntual. Los sensores de radar pertenecen a la medición continua, ya que proporcionan información constante del nivel del producto. Una de sus principales ventajas es que las ondas electromagnéticas no se ven afectadas significativamente por vapor, presión o cambios de temperatura, lo que permite mantener mediciones estables en condiciones industriales exigentes (VEGA Grieshaber KG, s. f.-a).
 </p>
 <figure class="imagen-wiki">
   <img src="vega.jpg" alt="Sensor de nivel por radar VEGAPULS 6X">
   <figcaption class="pie-imagen">Figura 3. Sensor de nivel por radar, en este caso se muestra el VEGAPULS 6X.</figcaption>
 </figure>
         <h3 class="subtema">Funcionamiento</h3>
-       <p class="texto">
-  El principio de funcionamiento está relacionado con la constante dieléctrica (<em>ε<sub>r</sub></em>) del material que se desea medir. Cuando la onda electromagnética emitida por el radar encuentra una superficie cuya constante dieléctrica es diferente a la del aire, una parte de la energía se refleja de regreso hacia la antena del sensor (Emerson, 2012). Materiales como el agua generan señales de retorno intensas debido a su alta constante dieléctrica, mientras que algunos aceites, solventes o polvos secos producen ecos más débiles, por lo que en esos casos pueden requerirse antenas más especializadas o frecuencias de operación más elevadas (VEGA, s. f.-k).
+      <p class="texto">
+  El principio de funcionamiento está relacionado con la constante dieléctrica (<em>ε<sub>r</sub></em>) del material que se desea medir. Cuando la onda electromagnética emitida por el radar encuentra una superficie cuya constante dieléctrica es diferente a la del aire, una parte de la energía se refleja de regreso hacia la antena del sensor (Emerson, 2012). Materiales como el agua generan señales de retorno intensas debido a su alta constante dieléctrica, mientras que algunos aceites, solventes o polvos secos producen ecos más débiles, por lo que en esos casos pueden requerirse antenas especializadas o frecuencias de operación más elevadas (VEGA Grieshaber KG, s. f.-a).
 </p>
         <p class="texto">
-          Una sola antena transmite la onda y recibe el eco de vuelta (VEGA, s. f.-b). El modelo VEGAPULS 6X trabaja en tres bandas comerciales: 6 GHz (banda C), 26 GHz (banda K) y 80 GHz (banda W) (VEGA, s. f.-k). Además, su carcasa trae una marca que señala el plano de polarización; si al montarlo se gira un poco el cabezal, la señal esquiva mejor los rebotes contra las paredes o escaleras internas del tanque (VEGA, 2023).
-        </p>
+  Una sola antena transmite la onda y recibe el eco reflejado. En sistemas modernos, como el VEGAPULS 6X, se emplean distintas bandas de frecuencia para adaptarse a diferentes aplicaciones industriales. Además, la orientación adecuada de la antena ayuda a minimizar interferencias provocadas por paredes, escaleras o estructuras internas del tanque (VEGA Grieshaber KG, 2022).
+</p>
         <p class="texto">
           Para pasar del eco recibido a una distancia real en metros, los radares usan dos técnicas:
         </p>
-        <p class="texto">
-          <strong>Tiempo de vuelo (ToF) por pulsos:</strong> El equipo dispara ráfagas muy cortas y cronometra el tiempo (<em>Δt</em>) de ida y vuelta hasta el producto (Emerson, 2012; Endress+Hauser, 2024). Como la onda viaja a la velocidad de la luz (<em>c</em>), la distancia se obtiene dividiendo ese recorrido entre dos:
-        </p>
+      <p class="texto">
+  <strong>Tiempo de vuelo (ToF) por pulsos:</strong> El equipo emite pulsos electromagnéticos muy breves y mide el tiempo que tardan en regresar después de reflejarse en la superficie del producto. Como la señal viaja aproximadamente a la velocidad de la luz, la distancia puede calcularse a partir del tiempo de recorrido de ida y vuelta (Emerson, 2012; Endress+Hauser, 2024).
+</p>
         <div class="ecuacion-box">
           <div class="ecuacion-math">
             <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
@@ -450,9 +450,9 @@
           <span class="ecuacion-num">(1)</span>
         </div>
 
-        <p class="texto">
-          <strong>Onda continua de frecuencia modulada (FMCW):</strong> Es el método que emplea el VEGAPULS 6X. Aquí la señal no va por pulsos, sino de forma continua mientras su frecuencia sube linealmente durante un tiempo de barrido (<em>T</em>) y un ancho de banda (<em>B</em>) (Emerson, s. f.-g; VEGA, 2022). Al regresar el eco, hay un desfase respecto a la frecuencia que sigue saliendo en ese instante; esa diferencia se llama frecuencia de batido (<em>f<sub>b</sub></em>) y define la distancia:
-        </p>
+       <p class="texto">
+  <strong>Onda continua de frecuencia modulada (FMCW):</strong> En esta técnica la señal se transmite continuamente mientras su frecuencia cambia de forma controlada. La diferencia entre la frecuencia emitida y la frecuencia recibida permite determinar la distancia hasta la superficie medida con alta precisión. Este método es el utilizado por sensores modernos como el VEGAPULS 6X (VEGA Grieshaber KG, 2022; Endress+Hauser, 2024).
+</p>
         <div class="ecuacion-box">
           <div class="ecuacion-math">
             <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
@@ -486,8 +486,15 @@
           Ya con la distancia calculada, el transmisor escala el resultado entre el 0 % (tanque vacío) y el 100 % (tanque lleno) (VEGA, 2023). Por su forma constructiva, estos instrumentos se dividen en dos familias:
         </p>
         <ul class="lista-wiki">
-          <li><strong>Radar de onda guiada (GWR / TDR):</strong> Lleva una varilla, un cable o un tubo coaxial sumergido que guía el pulso hasta el fondo (Emerson, s. f.-f). Como la energía viaja pegada a la sonda, logra leer materiales con constantes dieléctricas de hasta 1,1 y detecta interfases entre dos líquidos separados, como aceite flotando sobre agua (Yokogawa, s. f.; Siemens, s. f.).</li>
-          <li><strong>Radar sin contacto (NCR):</strong> Se instala arriba del recipiente y radia la onda al aire libre sin tocar el contenido (Emerson, s. f.-f). Soporta nubes densas de polvo donde los sensores ópticos o ultrasónicos pierden la señal (Emerson, s. f.-g), y su electrónica filtra los ecos falsos de agitadores o tubos internos (Emerson, s. f.-e; VEGA, s. f.-j).</li>
+         <li>
+  <strong>Radar de onda guiada (GWR / TDR):</strong>
+  Utiliza una sonda en forma de cable o varilla que guía la señal electromagnética hasta el producto. Esta tecnología resulta especialmente útil para líquidos con bajas constantes dieléctricas y para la detección de interfases entre líquidos diferentes (Endress+Hauser, 2024).
+</li>
+
+<li>
+  <strong>Radar sin contacto (NCR):</strong>
+  Se instala en la parte superior del recipiente y realiza la medición sin entrar en contacto con el producto. Es ampliamente utilizado en tanques y silos porque tolera adecuadamente polvo, vapores y condiciones severas de operación (VEGA Grieshaber KG, s. f.-a).
+</li>
         </ul>
 
        <figure class="imagen-wiki">
@@ -498,16 +505,16 @@
        <h3 class="subtema">Tipo de sensor</h3>
 
 <p class="texto">
-  El sensor de nivel por radar pertenece a la categoría de sensores electrónicos activos, ya que genera sus propias ondas electromagnéticas para realizar la medición. En aplicaciones industriales suele utilizar transmisores de dos hilos que emplean una señal estándar de 4 a 20 mA, además de protocolos de comunicación como HART para enviar la información al sistema de control (VEGA, 2023; Emerson, 2025).
+  El sensor de nivel por radar pertenece a la categoría de sensores electrónicos activos, ya que genera sus propias ondas electromagnéticas para realizar la medición. En aplicaciones industriales suele utilizar transmisores de dos hilos con salida de corriente de 4 a 20 mA para integrarse fácilmente con sistemas de supervisión y control (VEGA Grieshaber KG, s. f.-a).
 </p>
 
 <p class="texto">
-  Al tratarse de una tecnología de medición sin contacto, presenta ventajas importantes como la ausencia de desgaste mecánico, menores requerimientos de mantenimiento y una alta resistencia frente a productos corrosivos o condiciones exigentes de operación. Además, algunos modelos pueden medir a través de recipientes plásticos sin necesidad de contacto directo con el producto (VEGA, s. f.-b; VEGA, s. f.-h).
+  Al tratarse de una tecnología de medición sin contacto, presenta ventajas importantes como la ausencia de desgaste mecánico, menores requerimientos de mantenimiento y una elevada resistencia frente a ambientes corrosivos o condiciones de operación exigentes (VEGA Grieshaber KG, s. f.-a).
 </p>
 
         <h3 class="subtema">Hoja de datos (Modelo comercial: VEGAPULS 6X — VEGA Grieshaber KG)</h3>
         <p class="texto">
-          Para esta sección se tomó como referencia el VEGAPULS 6X de VEGA Grieshaber KG, un equipo industrial que integra las frecuencias de 6, 26 y 80 GHz en una sola plataforma tanto para líquidos como para sólidos a granel (VEGA, s. f.-k).
+          Para esta sección se tomó como referencia el VEGAPULS 6X de VEGA Grieshaber KG, un equipo industrial que integra las frecuencias de 6, 26 y 80 GHz en una sola plataforma tanto para líquidos como para sólidos a granel (VEGA Grieshaber KG, s. f.-a).
         </p>
         <table class="datasheet-table">
           <thead>
@@ -572,18 +579,21 @@
           </tbody>
         </table>
 
-        <p class="texto">
-  <strong>Notas de montaje:</strong> Para obtener mediciones confiables, se recomienda instalar el sensor a una distancia mínima aproximada de 200 mm respecto a las paredes del tanque y evitar su colocación directamente sobre el punto de entrada del producto. Asimismo, es conveniente realizar un ajuste inicial de ecos falsos cuando existan agitadores, tuberías internas u otros elementos que puedan generar reflexiones adicionales de la señal. También deben configurarse correctamente los parámetros de funcionamiento de acuerdo con la normativa de radiofrecuencia aplicable en la región donde será instalado el equipo (VEGA, 2022; VEGA, 2023).
+     <p class="texto">
+  <strong>Notas de montaje:</strong> Para obtener mediciones confiables, se recomienda instalar el sensor a una distancia mínima aproximada de 200 mm respecto a las paredes del tanque y evitar su colocación directamente sobre el punto de entrada del producto. Asimismo, es conveniente realizar un ajuste inicial de ecos falsos cuando existan agitadores, tuberías internas u otros elementos que puedan generar reflexiones adicionales de la señal (VEGA Grieshaber KG, 2022).
 </p>
 
         <h3 class="subtema">Ejemplo de aplicaciones en la industria</h3>
         <ul class="lista-wiki">
-          <li><strong>Petróleo y combustibles:</strong> Control de inventarios y protección contra sobrellenado bajo la norma API 2350 en tanques de crudo, gasóleo y lodos de perforación, sin que afecten los colchones de vapor (VEGA, s. f.-g; VEGA, s. f.-f).</li>
-          <li><strong>Industria química:</strong> Medición en tanques con ácidos o solventes agresivos usando antenas encapsuladas en plástico, así como en silos de polvos con mucha suspensión en el aire (Emerson, s. f.-d; VEGA, 2022).</li>
-          <li><strong>Agua y aguas residuales:</strong> Vigilancia en cárcamos de bombeo, tanques de tormenta y digestores anaerobios, donde al no haber contacto no se pega la grasa ni el lodo y se detecta a tiempo la espuma (iAgua, s. f.-a; iAgua, s. f.-b).</li>
-          <li><strong>Alimentos y farmacéutica:</strong> Lectura higiénica en reactores con agitación rápida que pasan por lavados CIP, o sobre sacos flexibles tipo Big Bag sin desmontar el equipo (VEGA, s. f.-h; VEGA, s. f.-i).</li>
-          <li><strong>Minería y sólidos a granel:</strong> Monitoreo en trituradoras, tolvas y silos de hasta 120 m, aprovechando el haz estrecho de las antenas de lente de 80 GHz para librar estructuras metálicas (VEGA, s. f.-e; Emerson, s. f.-c).</li>
-        </ul>
+         <li><strong>Petróleo y combustibles:</strong> Control de inventarios y protección contra sobrellenado en tanques de almacenamiento (VEGA Grieshaber KG, s. f.-a).</li>
+
+<li><strong>Industria química:</strong> Medición de nivel en tanques que contienen productos corrosivos o a altas temperaturas (VEGA Grieshaber KG, s. f.-a).</li>
+
+<li><strong>Agua y aguas residuales:</strong> Supervisión del nivel en estaciones de bombeo, depósitos y procesos de tratamiento (VEGA Grieshaber KG, s. f.-a).</li>
+
+<li><strong>Alimentos y farmacéutica:</strong> Control de nivel en recipientes sometidos a procesos de limpieza y condiciones higiénicas estrictas (VEGA Grieshaber KG, s. f.-a).</li>
+
+<li><strong>Minería y sólidos a granel:</strong> Monitoreo de silos, tolvas y sistemas de almacenamiento de materiales particulados (VEGA Grieshaber KG, s. f.-a).</li>
 
         <h3 class="subtema">Balance de ventajas y limitaciones</h3>
         <table class="datasheet-table">
@@ -691,26 +701,16 @@
            ******************************************************************* -->
       <section id="bibliografia" class="card">
         <h2 class="titulo-tema">Bibliografía (Formato APA)</h2>
-       <ul class="lista-apa">
-
+     <ul class="lista-apa">
   <li>Creus Solé, A. (2011). <em>Instrumentación industrial</em> (8.ª ed.). Alfaomega.</li>
 
   <li>Emerson. (2012). Hoja de datos del producto: Rosemount serie 5400 - Transmisor de nivel por radar sin contacto, de dos hilos (00813-0109-4026, Rev IA).</li>
-
-  <li>Emerson. (2023). Hoja de datos del producto: Transmisor de nivel Rosemount 3300 - Radar por onda guiada (00813-0109-4811, Rev JE).</li>
-
-  <li>Emerson. (2025). Hoja de datos del producto: Transmisores de nivel Rosemount 5408 y 5408:SIS - Radar sin contacto (00813-0109-4408, Rev BY).</li>
 
   <li>Endress+Hauser. (2024). Información técnica Levelflex FMP51 Modbus - Radar de onda guiada (TI01454F/23/ES/04.24-00).</li>
 
   <li>VEGA Grieshaber KG. (2022). Instrucciones de servicio: VEGAPULS 6X - De dos hilos 4 ... 20 mA/HART (66190-ES-220201).</li>
 
-  <li>VEGA Grieshaber KG. (2023). Guía rápida: VEGAPULS 6X - De dos hilos 4 ... 20 mA/HART (66375-ES-230925).</li>
-
   <li>VEGA Grieshaber KG. (s. f.-a). Data sheet VEGAPULS 6X: Sensor de radar para la medición continua de nivel de líquidos y sólidos a granel (66414-ES).</li>
-
-  <li>Yokogawa. (s. f.). Medidor de nivel por radar de onda guiada, serie FLEX80Y [Ficha técnica].</li>
-
 </ul>
       </section>
 
