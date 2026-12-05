@@ -136,12 +136,28 @@
     }
 
     /* RÚBRICA: Texto normal -> Arial 12pt */
-    .texto, .datos-portada p, .datos-portada li, .lista-apa li {
+    .texto, .datos-portada p, .datos-portada li, .lista-apa li, .lista-wiki li {
       font-family: Arial, sans-serif;
       font-size: 12pt;
       line-height: 1.5;
       margin-top: 0;
       margin-bottom: 10px;
+    }
+
+    .lista-wiki {
+      margin: 8px 0 14px 0;
+      padding-left: 24px;
+    }
+
+    .formula {
+      background: #f1f5f9;
+      border-left: 4px solid #003b5c;
+      padding: 10px 14px;
+      margin: 10px 0 14px 0;
+      font-family: Arial, sans-serif;
+      font-size: 12pt;
+      font-weight: bold;
+      border-radius: 0 6px 6px 0;
     }
 
     /* RÚBRICA: Nombre de pie de imagen -> Arial 10pt */
@@ -182,6 +198,7 @@
       border: 1px solid #cbd5e1;
       padding: 8px 12px;
       text-align: left;
+      vertical-align: top;
     }
 
     .datasheet-table th {
@@ -231,8 +248,8 @@
         <li><a href="#portada">Portada e Introducción</a></li>
         <li><a href="#sensor1">1. Sensor por Flotador</a></li>
         <li><a href="#sensor2">2. Sensor Ultrasónico</a></li>
-        <li><a href="#sensor3">3. Sensor Capacitivo</a></li>
-        <li><a href="#sensor4">4. Sensor por Radar</a></li>
+        <li><a href="#sensor3">3. Sensor por Radar</a></li>
+        <li><a href="#sensor4">4. Sensor Capacitivo</a></li>
         <li><a href="#sensor5">5. Sensor Hidrostático</a></li>
         <li><a href="#bibliografia">Bibliografía (APA)</a></li>
       </ul>
@@ -352,11 +369,189 @@
       </section>
 
       <!-- *******************************************************************
-           SECCIÓN 3: SENSOR DEL INTEGRANTE 3
+           SECCIÓN 3: SENSOR DEL INTEGRANTE 3 (SENSOR DE NIVEL POR RADAR)
            ******************************************************************* -->
       <section id="sensor3" class="card">
-        <!-- EDITAR: Título del sensor y nombre del integrante 3 -->
-        <h2 class="titulo-tema">3. Sensor de Nivel Capacitivo (Integrante 3)</h2>
+        <h2 class="titulo-tema">3. Sensor de Nivel por Radar (Integrante 3)</h2>
+
+        <h3 class="subtema">Introducción y definición</h3>
+        <p class="texto">
+          Un sensor o transmisor de nivel por radar es un instrumento industrial diseñado para conocer la cantidad de líquido o sólido a granel almacenado dentro de un tanque o silo. Para lograrlo, emite ondas electromagnéticas de microondas hacia la superficie del material y mide el tiempo o el desfase de frecuencia que tarda la señal en regresar. En esencia, el equipo funciona como un medidor de distancia: calcula el espacio libre desde la antena hasta la superficie del producto y, a partir de las dimensiones configuradas del depósito (puntos mínimo y máximo), traduce esa distancia en una altura de llenado o en un porcentaje (VEGA Grieshaber KG [VEGA], 2023). En los modelos sin contacto, las microondas viajan directamente a través del aire o vapor del espacio libre del recipiente (Emerson, s. f.-b).
+        </p>
+        <p class="texto">
+          Dentro de la instrumentación de nivel se distinguen dos estrategias principales: la medición continua, que monitorea de manera ininterrumpida todo el rango del depósito, y la detección puntual, que funciona como un interruptor para avisar cuando el producto cruza un límite crítico (VEGA, s. f.-h). Los radares pertenecen al primer grupo, entregando de forma constante el valor del nivel mediante señales analógicas o digitales normalizadas hacia el sistema de control (VEGA, s. f.-k). A diferencia de los sensores ultrasónicos, las microondas no dependen de la velocidad del sonido en el aire, por lo que mantienen su precisión frente a cambios bruscos de temperatura, altas presiones, presencia de vapores o turbulencia (Emerson, s. f.-a).
+        </p>
+
+        <h3 class="subtema">Funcionamiento</h3>
+        <p class="texto">
+          La operación del radar se apoya en la reflexión de ondas electromagnéticas: cuando la señal emitida choca contra un material cuya constante dieléctrica (<em>ε<sub>r</sub></em>) es distinta a la del aire o gas superior, parte de la energía rebota hacia el sensor (Emerson, 2012). Mientras mayor sea la constante dieléctrica del producto (como ocurre con el agua o soluciones acuosas), más intenso será el eco recibido (Emerson, 2023). Por el contrario, materiales con baja constante dieléctrica (como ciertos hidrocarburos o polvos secos) reflejan menos energía, lo que exige antenas con mayor focalización o frecuencias más altas (VEGA, s. f.-k).
+        </p>
+        <p class="texto">
+          Una misma antena se encarga de transmitir la onda y capturar su eco. Dependiendo de la aplicación, el instrumento emite impulsos muy cortos o una onda continua modulada en frecuencia (VEGA, s. f.-b). El modelo VEGAPULS 6X integra tres bandas de frecuencia comercial: banda C (6 GHz), banda K (26 GHz) y banda W (80 GHz) (VEGA, s. f.-k). Además, la carcasa incorpora una marca que indica el plano de polarización de la onda; al girar el cabezal durante el montaje, es posible orientar la señal para minimizar rebotes no deseados contra paredes o estructuras internas (VEGA, 2023).
+        </p>
+        <p class="texto">
+          Para convertir el eco recibido en una medida de distancia, los radares industriales emplean dos métodos principales:
+        </p>
+        <p class="texto">
+          <strong>Tiempo de vuelo (ToF) por pulsos:</strong> El sensor envía ráfagas breves de microondas y cronometra el intervalo <em>Δt</em> que tarda el pulso en ir hasta la superficie y volver (Emerson, 2012; Endress+Hauser, 2024). Conociendo la velocidad de propagación de la luz (<em>c</em>), la distancia se calcula como:
+        </p>
+        <div class="formula">d = (c × Δt) / 2</div>
+
+        <p class="texto">
+          <strong>Onda continua de frecuencia modulada (FMCW):</strong> Es el principio utilizado por el VEGAPULS 6X. El transmisor emite una señal continua cuya frecuencia aumenta linealmente durante un tiempo de barrido <em>T</em> a lo largo de un ancho de banda <em>B</em> (Emerson, s. f.-g; VEGA, 2022). Al recibir el eco, existe una diferencia de frecuencia (frecuencia de batido, <em>f<sub>b</sub></em>) proporcional al tiempo de viaje, permitiendo obtener la distancia mediante:
+        </p>
+        <div class="formula">d = (c × T × f<sub>b</sub>) / (2 × B)</div>
+
+        <p class="texto">
+          Finalmente, el equipo mapea esa distancia entre el ajuste de depósito vacío (0 %) y depósito lleno (100 %) (VEGA, 2023). Asimismo, existen dos grandes familias constructivas según cómo viaja la onda hacia el producto:
+        </p>
+        <ul class="lista-wiki">
+          <li><strong>Radar de onda guiada (GWR / TDR):</strong> La señal se conduce a lo largo de una varilla, cable o tubo coaxial sumergido en el tanque (Emerson, s. f.-f). Al estar confinada la energía en la sonda, puede medir productos con constantes dieléctricas muy bajas (desde 1,1) e incluso detectar interfases entre dos líquidos inmiscibles, como aceite flotando sobre agua (Yokogawa, s. f.; Siemens, s. f.).</li>
+          <li><strong>Radar sin contacto (NCR):</strong> La onda se radia libremente desde la parte superior del recipiente sin tocar el medio (Emerson, s. f.-f). Tolera ambientes con mucho polvo en suspensión donde los sensores ópticos o ultrasónicos fallan (Emerson, s. f.-g), y sus algoritmos digitales filtran ecos falsos provocados por agitadores o tuberías internas (Emerson, s. f.-e; VEGA, s. f.-j).</li>
+        </ul>
+
+        <figure class="imagen-wiki">
+          <img src="https://via.placeholder.com/500x250?text=Diagrama+Sensor+Radar+VEGAPULS+6X" alt="Transmisor de nivel por radar">
+          <figcaption class="pie-imagen">Figura 3. Principio de medición de nivel mediante ondas electromagnéticas de radar (VEGAPULS 6X).</figcaption>
+        </figure>
+
+        <h3 class="subtema">Tipo de sensor</h3>
+        <p class="texto">
+          Electrónico (transmisor activo y no intrusivo). Desde el punto de vista de la instrumentación electrónica, genera su propia energía de microondas para interrogar al proceso, a diferencia de los sensores pasivos que solo reaccionan a estímulos externos. En su configuración estándar a dos hilos, recibe alimentación eléctrica y transmite la variable medida sobre el mismo par de cables (lazo de corriente de 4...20 mA con protocolo HART), permitiendo además su ajuste mediante pantalla local, PC o conexión Bluetooth (VEGA, 2023; Emerson, 2025).
+        </p>
+        <p class="texto">
+          Respecto a su invasividad en el proceso, los radares sin contacto como el VEGAPULS 6X son instrumentos no intrusivos: no tienen partes móviles ni sufren desgaste mecánico por abrasión o corrosión, e incluso pueden medir a través de la pared superior de depósitos plásticos sin necesidad de perforar el tanque (VEGA, s. f.-b; VEGA, s. f.-h).
+        </p>
+
+        <h3 class="subtema">Hoja de datos (Modelo comercial: VEGAPULS 6X — VEGA Grieshaber KG)</h3>
+        <p class="texto">
+          Se tomó como referencia comercial el modelo VEGAPULS 6X (VEGA Grieshaber KG, Alemania), un transmisor multipropósito que unifica las frecuencias de 6, 26 y 80 GHz en una sola plataforma de hardware para líquidos y sólidos (VEGA, s. f.-k).
+        </p>
+        <table class="datasheet-table">
+          <thead>
+            <tr>
+              <th>Parámetro técnico</th>
+              <th>Especificación (VEGAPULS 6X)</th>
+              <th>Referencia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Rango máximo de medición</strong></td>
+              <td>Hasta 120 m (ajuste de fábrica de depósito vacío en 120,000 m)</td>
+              <td>VEGA (s. f.-b); VEGA (2023)</td>
+            </tr>
+            <tr>
+              <td><strong>Error / Precisión en líquidos</strong></td>
+              <td>±1 mm (para distancias de medición superiores a 0,25 m; por debajo de este umbral disminuye la precisión)</td>
+              <td>VEGA (2022); VEGA (s. f.-l)</td>
+            </tr>
+            <tr>
+              <td><strong>Frecuencias de operación</strong></td>
+              <td>Banda C (6 GHz), Banda K (26 GHz) y Banda W (80 GHz)</td>
+              <td>VEGA (s. f.-k)</td>
+            </tr>
+            <tr>
+              <td><strong>Temperatura de proceso</strong></td>
+              <td>-196 °C a +250 °C (versión estándar); hasta +450 °C en versiones de alta temperatura</td>
+              <td>VEGA (s. f.-b); VEGA (s. f.-l)</td>
+            </tr>
+            <tr>
+              <td><strong>Presión de proceso</strong></td>
+              <td>-1 bar a 160 bar (según el tipo de antena y conexión mecánica)</td>
+              <td>VEGA (s. f.-l)</td>
+            </tr>
+            <tr>
+              <td><strong>Temperatura ambiente</strong></td>
+              <td>-40 °C a +80 °C</td>
+              <td>VEGA (s. f.-l)</td>
+            </tr>
+            <tr>
+              <td><strong>Grado de protección</strong></td>
+              <td>IP66/IP67 e IP66/IP68 (0,2 bar)</td>
+              <td>VEGA (2023)</td>
+            </tr>
+            <tr>
+              <td><strong>Conexiones a proceso</strong></td>
+              <td>Roscas desde G ¾ o NPT; bridas desde DN 20 / ¾&quot; (antenas de trompeta, encapsuladas o de lente)</td>
+              <td>VEGA (s. f.-k); VEGA (2023)</td>
+            </tr>
+            <tr>
+              <td><strong>Sensibilidad / Tiempo de integración</strong></td>
+              <td>Atenuación configurable de 0 a 999 s (ajuste de fábrica: 0 s)</td>
+              <td>VEGA (2023)</td>
+            </tr>
+            <tr>
+              <td><strong>Tipo de alimentación (2 hilos)</strong></td>
+              <td>12...35 V DC (18...35 V DC con iluminación de pantalla activa); carga máx. típica de 545 Ω a 24 V DC</td>
+              <td>VEGA (2023); VEGA (s. f.-a)</td>
+            </tr>
+            <tr>
+              <td><strong>Tipo de alimentación (4 hilos)</strong></td>
+              <td>Baja tensión: 9,6...48 V DC / 20...42 V AC; tensión de red: 90...253 V AC (50/60 Hz)</td>
+              <td>VEGA (s. f.-c)</td>
+            </tr>
+            <tr>
+              <td><strong>Señal de salida y comunicación</strong></td>
+              <td>4...20 mA / HART, PROFIBUS PA, FOUNDATION Fieldbus, Modbus, Ethernet-APL y Bluetooth (app VEGA Tools)</td>
+              <td>VEGA (s. f.-c); VEGA (s. f.-l)</td>
+            </tr>
+            <tr>
+              <td><strong>Seguridad funcional</strong></td>
+              <td>Certificación hasta SIL2 (y SIL3 en arquitectura redundante); corriente de fallo configurable (3,6 mA por defecto)</td>
+              <td>Redacción Interempresas (s. f.); VEGA (2023)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="texto">
+          <strong>Consideraciones prácticas de instalación:</strong> Para garantizar una lectura estable, el fabricante recomienda montar el sensor a una distancia mínima de 200 mm respecto a la pared del tanque, evitando zonas cercanas a la corriente de llenado (VEGA, 2023). Durante la puesta en marcha, es obligatorio seleccionar el modo de operación regional (por ejemplo, Modo 1 para América del Norte y Europa) para cumplir con la normativa local de telecomunicaciones, así como ejecutar una rutina de supresión de señales parásitas si existen obstáculos fijos o incrustaciones en el recipiente (VEGA, 2023; VEGA, 2022).
+        </p>
+
+        <h3 class="subtema">Ejemplo de aplicaciones en la industria</h3>
+        <ul class="lista-wiki">
+          <li><strong>Petróleo y almacenamiento de combustibles:</strong> Medición de inventario y protección contra sobrellenado bajo norma API 2350 en tanques de crudo, combustibles refinados y lodos de perforación, sin verse afectado por colchones de vapor o cambios de densidad (VEGA, s. f.-g; VEGA, s. f.-f).</li>
+          <li><strong>Industria química:</strong> Control de tanques con ácidos o solventes corrosivos utilizando antenas encapsuladas en materiales plásticos resistentes, así como silos de insumos en polvo con alta generación de polvillo (Emerson, s. f.-d; VEGA, 2022).</li>
+          <li><strong>Tratamiento de agua y aguas residuales:</strong> Monitoreo continuo en estaciones de bombeo, tanques de tormenta y digestores anaerobios, donde la ausencia de contacto evita incrustaciones de grasa o lodos y permite detectar formación de espuma (iAgua, s. f.-a; iAgua, s. f.-b).</li>
+          <li><strong>Industria alimentaria y farmacéutica:</strong> Operación higiénica en reactores con agitadores rápidos y procesos de limpieza en sitio (CIP), además de medición en contenedores flexibles tipo Big Bag sin desmontar el sensor (VEGA, s. f.-h; VEGA, s. f.-i).</li>
+          <li><strong>Minería y sólidos a granel:</strong> Control en trituradoras, tolvas y silos de áridos de hasta 120 m, donde las antenas de lente de 80 GHz ofrecen un haz muy estrecho para esquivar estructuras internas y medir sobre superficies irregulares (VEGA, s. f.-e; Emerson, s. f.-c).</li>
+        </ul>
+
+        <h3 class="subtema">Balance de ventajas y limitaciones</h3>
+        <table class="datasheet-table">
+          <thead>
+            <tr>
+              <th>Ventajas principales</th>
+              <th>Limitaciones y cuidados</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Alta precisión y estabilidad:</strong> Error de ±1 mm independiente de variaciones de temperatura, presión o composición del gas (VEGA, 2022).</td>
+              <td><strong>Ecos parásitos en tanques complejos:</strong> Agitadores, serpentines o tapas abovedadas requieren mapear y suprimir ecos falsos en la puesta en marcha (VEGA, 2023).</td>
+            </tr>
+            <tr>
+              <td><strong>Libre de mantenimiento:</strong> Al no tocar el producto, no sufre desgaste mecánico ni corrosión por medios agresivos (VEGA, s. f.-b).</td>
+              <td><strong>Dependencia dieléctrica:</strong> Productos con constante dieléctrica muy baja reducen el alcance máximo o exigen mayor frecuencia (VEGA, s. f.-k).</td>
+            </tr>
+            <tr>
+              <td><strong>Inmunidad al polvo y vapor:</strong> Supera ampliamente a los sensores ultrasónicos y láser en ambientes polvorientos o con condensación (Emerson, s. f.-g).</td>
+              <td><strong>Sin medición de interfase (en versión NCR):</strong> El radar sin contacto solo detecta la superficie superior del fluido, no capas inferiores (Emerson, s. f.-a).</td>
+            </tr>
+            <tr>
+              <td><strong>Amplio rango térmico y de presión:</strong> Soporta condiciones extremas de hasta 450 °C y 160 bar en versiones especializadas (VEGA, s. f.-l).</td>
+              <td><strong>Zona cercana de menor exactitud:</strong> A distancias menores a 0,25 m de la antena se degrada la precisión nominal (VEGA, 2022).</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- *******************************************************************
+           SECCIÓN 4: SENSOR DEL INTEGRANTE 4
+           ******************************************************************* -->
+      <section id="sensor4" class="card">
+        <!-- EDITAR: Título del sensor y nombre del integrante 4 -->
+        <h2 class="titulo-tema">4. Sensor de Nivel Capacitivo (Integrante 4)</h2>
         
         <h3 class="subtema">Funcionamiento</h3>
         <!-- EDITAR: Explicación del funcionamiento -->
@@ -365,42 +560,7 @@
         <!-- EDITAR IMAGEN: Reemplaza el enlace dentro de src="..." -->
         <figure class="imagen-wiki">
           <img src="https://via.placeholder.com/500x250?text=Diagrama+Sensor+Capacitivo" alt="Sensor capacitivo">
-          <figcaption class="pie-imagen">Figura 3. Sonda capacitiva instalada en un depósito industrial.</figcaption>
-        </figure>
-        
-        <h3 class="subtema">Tipo de sensor</h3>
-        <p class="texto">Electrónico.</p>
-        
-        <!-- EDITAR: Marca, modelo y datos reales de la tabla -->
-        <h3 class="subtema">Hoja de datos (Modelo comercial: [Marca y Modelo])</h3>
-        <table class="datasheet-table">
-          <tr><th>Parámetro</th><th>Especificación</th></tr>
-          <tr><td><strong>Rango</strong></td><td>-</td></tr>
-          <tr><td><strong>Sensibilidad</strong></td><td>-</td></tr>
-          <tr><td><strong>Error / Precisión</strong></td><td>-</td></tr>
-          <tr><td><strong>Tipo de alimentación</strong></td><td>-</td></tr>
-          <tr><td><strong>Señal de salida</strong></td><td>-</td></tr>
-        </table>
-        
-        <h3 class="subtema">Ejemplo de aplicaciones en la industria</h3>
-        <p class="texto">Describe aquí las aplicaciones industriales.</p>
-      </section>
-
-      <!-- *******************************************************************
-           SECCIÓN 4: SENSOR DEL INTEGRANTE 4
-           ******************************************************************* -->
-      <section id="sensor4" class="card">
-        <!-- EDITAR: Título del sensor y nombre del integrante 4 -->
-        <h2 class="titulo-tema">4. Sensor de Nivel por Radar (Integrante 4)</h2>
-        
-        <h3 class="subtema">Funcionamiento</h3>
-        <!-- EDITAR: Explicación del funcionamiento -->
-        <p class="texto">Explica aquí el funcionamiento.</p>
-        
-        <!-- EDITAR IMAGEN: Reemplaza el enlace dentro de src="..." -->
-        <figure class="imagen-wiki">
-          <img src="https://via.placeholder.com/500x250?text=Diagrama+Sensor+Radar" alt="Sensor radar">
-          <figcaption class="pie-imagen">Figura 4. Transmisor de nivel por radar.</figcaption>
+          <figcaption class="pie-imagen">Figura 4. Sonda capacitiva instalada en un depósito industrial.</figcaption>
         </figure>
         
         <h3 class="subtema">Tipo de sensor</h3>
@@ -466,9 +626,36 @@
         <ul class="lista-apa">
           <!-- Ejemplo de referencia de libro en APA 7.ª edición -->
           <li>Creus Solé, A. (2011). <em>Instrumentación industrial</em> (8.ª ed.). Alfaomega.</li>
-          
-          <!-- EDITAR: Copia y pega la línea de abajo por cada nueva referencia APA -->
-          <li>[Agrega aquí las referencias de tus hojas de datos y libros en formato APA 7.ª edición].</li>
+          <li>Emerson. (2012). Hoja de datos del producto: Rosemount serie 5400 - Transmisor de nivel por radar sin contacto, de dos hilos (00813-0109-4026, Rev IA).</li>
+          <li>Emerson. (2023). Hoja de datos del producto: Transmisor de nivel Rosemount 3300 - Radar por onda guiada (00813-0109-4811, Rev JE).</li>
+          <li>Emerson. (2025). Hoja de datos del producto: Transmisores de nivel Rosemount 5408 y 5408:SIS - Radar sin contacto (00813-0109-4408, Rev BY).</li>
+          <li>Emerson. (s. f.-a). Medición de nivel [Catálogo en línea].</li>
+          <li>Emerson. (s. f.-b). Sistemas de medición de tanques [Catálogo en línea].</li>
+          <li>Emerson. (s. f.-c). Medición de nivel para silos de áridos y rocas en el procesamiento de carbón [Nota de aplicación].</li>
+          <li>Emerson. (s. f.-d). Medición de nivel para almacenamiento de mineral de trona en plantas de producción de ceniza de sosa [Nota de aplicación].</li>
+          <li>Emerson. (s. f.-e). Smart Echo Supervision™ [Documentación técnica].</li>
+          <li>Emerson. (s. f.-f). Transmisor de radar por onda guiada [Catálogo en línea].</li>
+          <li>Emerson. (s. f.-g). Transmisores de nivel por radar sin contacto [Catálogo en línea].</li>
+          <li>Endress+Hauser. (2024). Información técnica Levelflex FMP51 Modbus - Radar de onda guiada (TI01454F/23/ES/04.24-00).</li>
+          <li>iAgua. (s. f.-a). Medición de nivel y control inteligente en estaciones de bombeo de aguas residuales [Contenido técnico de VEGA Instrumentos].</li>
+          <li>iAgua. (s. f.-b). Control de espuma en digestores anaerobios de EDAR [Contenido técnico de VEGA Instrumentos].</li>
+          <li>Redacción Interempresas. (2022, 3 de marzo). 6X: la sencilla fórmula del radar de VEGA para mejorar los procesos. Interempresas Química.</li>
+          <li>Redacción Interempresas. (s. f.). VEGAPULS 6X: máxima protección con tecnología SIL y ciberseguridad. Interempresas Química.</li>
+          <li>Siemens. (s. f.). Transmisores de nivel por microondas guiadas SITRANS LG [Catálogo de productos].</li>
+          <li>VEGA Grieshaber KG. (2022). Instrucciones de servicio: VEGAPULS 6X - De dos hilos 4 ... 20 mA/HART (66190-ES-220201).</li>
+          <li>VEGA Grieshaber KG. (2023). Guía rápida: VEGAPULS 6X - De dos hilos 4 ... 20 mA/HART (66375-ES-230925).</li>
+          <li>VEGA Grieshaber KG. (s. f.-a). Data sheet VEGAPULS 6X: Sensor de radar para la medición continua de nivel de líquidos y sólidos a granel (66414-ES).</li>
+          <li>VEGA Grieshaber KG. (s. f.-b). Hoja de datos del producto VEGAPULS 6X [Catálogo técnico].</li>
+          <li>VEGA Grieshaber KG. (s. f.-c). Información sobre el producto: VEGAPULS 6X (66377-ES).</li>
+          <li>VEGA Grieshaber KG. (s. f.-e). Medición de nivel y presión para la industria de la construcción y canteras (28419-ES) [Folleto].</li>
+          <li>VEGA Grieshaber KG. (s. f.-f). Medición de nivel y presión para offshore (28745-ES) [Folleto].</li>
+          <li>VEGA Grieshaber KG. (s. f.-g). Medición de nivel y presión para refino y petroquímica (52606-ES) [Folleto].</li>
+          <li>VEGA Grieshaber KG. (s. f.-h). Tecnología de medición de nivel y de presión para la industria farmacéutica (62732-ES) [Folleto].</li>
+          <li>VEGA Grieshaber KG. (s. f.-i). Tecnología de medición de nivel y de presión para la producción alimentaria (62749-ES) [Folleto].</li>
+          <li>VEGA Grieshaber KG. (s. f.-j). Tecnología de medición de nivel y de presión para el tratamiento de aguas residuales (44557-ES) [Folleto].</li>
+          <li>VEGA Grieshaber KG. (s. f.-k). VEGAPULS 6X [Catálogo general].</li>
+          <li>VEGA Grieshaber KG. (s. f.-l). VEGAPULS 6X: Radar sensor for continuous level measurement of liquids and bulk solids [Ficha oficial de producto].</li>
+          <li>Yokogawa. (s. f.). Medidor de nivel por radar de onda guiada, serie FLEX80Y [Ficha técnica].</li>
         </ul>
       </section>
 
