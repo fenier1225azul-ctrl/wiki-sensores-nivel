@@ -345,10 +345,10 @@
         <li><a href="#introduccion">Introducción</a></li>
         <li><a href="#sensor1">1. Sensor por Flotador</a></li>
         <li><a href="#sensor2">2. Sensor Ultrasónico</a></li>
-        <li><a href="#sensor3">3. Sensor por Radar</a></li>
+        <li><a href="#sensor3">3. Sensor por radar</a></li>
         <li><a href="#sensor4">4. Sensor Capacitivo</a></li>
         <li><a href="#sensor5">5. Sensor Hidrostático</a></li>
-        <li><a href="#bibliografia">Bibliografía (APA)</a></li>
+        <li><a href="#bibliografia">Bibliografía</a></li>
       </ul>
     </nav>
 
@@ -773,12 +773,243 @@
         </table>
       </section>
 
-      <!-- *******************************************************************
-         <!-- *******************************************************************
-           SECCIÓN 3: SENSOR DE NIVEL CAPACITIVO
-           ******************************************************************* -->
+      <!-- ***********************
+           SECCIÓN 3: SENSOR DE NIVEL POR RADAR
+           *********************** -->
       <section id="sensor3" class="card">
-        <h2 class="titulo-tema">3. Sensor de nivel capacitivo</h2>
+        <h2 class="titulo-tema">3. Sensor de nivel por radar</h2>
+
+        <h3 class="subtema">Introducción y definición</h3>
+
+        <p class="texto">
+          Un sensor de nivel por radar se utiliza para medir la cantidad de líquido o material sólido almacenado dentro de un tanque o silo sin necesidad de entrar en contacto con él. Su funcionamiento se basa en la emisión de ondas electromagnéticas de microondas que viajan hasta la superficie del producto y regresan al sensor después de reflejarse. A partir del tiempo que tarda la señal en regresar o de la variación de su frecuencia, el equipo calcula la distancia entre la antena y la superficie del material (Creus Solé, 2011; Emerson, 2012).
+        </p>
+
+        <p class="texto">
+          Una vez obtenida esta distancia, el sistema la compara con las dimensiones previamente configuradas del tanque para determinar el nivel de llenado o el porcentaje ocupado.
+        </p>
+
+        <p class="texto">
+          En los procesos industriales existen sistemas de medición continua y sistemas de detección puntual. Los sensores de radar pertenecen a la medición continua, ya que proporcionan información constante del nivel del producto. Una de sus principales ventajas es que las ondas electromagnéticas no se ven afectadas significativamente por vapor, presión o cambios de temperatura, lo que permite mantener mediciones estables en condiciones industriales exigentes (VEGA Grieshaber KG, s. f.-a).
+        </p>
+        <figure class="imagen-wiki">
+          <img src="vega.jpg" alt="Sensor de nivel por radar VEGAPULS 6X">
+          <figcaption class="pie-imagen">Figura 5. Sensor de nivel por radar, en este caso se muestra el VEGAPULS 6X.</figcaption>
+        </figure>
+        <h3 class="subtema">Funcionamiento</h3>
+        <p class="texto">
+          El principio de funcionamiento está relacionado con la constante dieléctrica (<em>ε<sub>r</sub></em>) del material que se desea medir. Cuando la onda electromagnética emitida por el radar encuentra una superficie cuya constante dieléctrica es diferente a la del aire, una parte de la energía se refleja de regreso hacia la antena del sensor (Emerson, 2012). Materiales como el agua generan señales de retorno intensas debido a su alta constante dieléctrica, mientras que algunos aceites, solventes o polvos secos producen ecos más débiles, por lo que en esos casos pueden requerirse antenas especializadas o frecuencias de operación más elevadas.
+        </p>
+        <p class="texto">
+          Una sola antena transmite la onda y recibe el eco reflejado. En sistemas modernos, como el VEGAPULS 6X, se emplean distintas bandas de frecuencia para adaptarse a diferentes aplicaciones industriales. Además, la orientación adecuada de la antena ayuda a minimizar interferencias provocadas por paredes, escaleras o estructuras internas del tanque.
+        </p>
+        <p class="texto">
+          Para pasar del eco recibido a una distancia real en metros, los radares usan dos técnicas:
+        </p>
+        <p class="texto">
+          <strong>Tiempo de vuelo (ToF) por pulsos:</strong> El equipo emite pulsos electromagnéticos muy breves y mide el tiempo que tardan en regresar después de reflejarse en la superficie del producto. Como la señal viaja aproximadamente a la velocidad de la luz, la distancia puede calcularse a partir del tiempo de recorrido de ida y vuelta (Endress+Hauser, 2024).
+        </p>
+        <div class="ecuacion-box">
+          <div class="ecuacion-math">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+              <mrow>
+                <mi>d</mi>
+                <mo>=</mo>
+                <mfrac>
+                  <mrow>
+                    <mi>c</mi>
+                    <mo>&#x22C5;</mo>
+                    <mi>&#x0394;</mi>
+                    <mi>t</mi>
+                  </mrow>
+                  <mn>2</mn>
+                </mfrac>
+              </mrow>
+            </math>
+          </div>
+          <span class="ecuacion-num">(4)</span>
+        </div>
+
+        <p class="texto">
+          <strong>Onda continua de frecuencia modulada (FMCW):</strong> En esta técnica la señal se transmite continuamente mientras su frecuencia cambia de forma controlada. La diferencia entre la frecuencia emitida y la frecuencia recibida permite determinar la distancia hasta la superficie medida con alta precisión. Este método es el utilizado por sensores modernos como el VEGAPULS 6X (VEGA Grieshaber KG, 2022).
+        </p>
+        <div class="ecuacion-box">
+          <div class="ecuacion-math">
+            <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
+              <mrow>
+                <mi>d</mi>
+                <mo>=</mo>
+                <mfrac>
+                  <mrow>
+                    <mi>c</mi>
+                    <mo>&#x22C5;</mo>
+                    <mi>T</mi>
+                    <mo>&#x22C5;</mo>
+                    <msub>
+                      <mi>f</mi>
+                      <mi>b</mi>
+                    </msub>
+                  </mrow>
+                  <mrow>
+                    <mn>2</mn>
+                    <mo>&#x22C5;</mo>
+                    <mi>B</mi>
+                  </mrow>
+                </mfrac>
+              </mrow>
+            </math>
+          </div>
+          <span class="ecuacion-num">(5)</span>
+        </div>
+
+        <p class="texto">
+          Ya con la distancia calculada, el transmisor escala el resultado entre el 0 % (tanque vacío) y el 100 % (tanque lleno). Por su forma constructiva, estos instrumentos se dividen en dos familias:
+        </p>
+        <ul class="lista-wiki">
+          <li>
+            <strong>Radar de onda guiada (GWR / TDR):</strong>
+            Utiliza una sonda en forma de cable o varilla que guía la señal electromagnética hasta el producto. Esta tecnología resulta especialmente útil para líquidos con bajas constantes dieléctricas y para la detección de interfases entre líquidos diferentes.
+          </li>
+
+          <li>
+            <strong>Radar sin contacto (NCR):</strong>
+            Se instala en la parte superior del recipiente y realiza la medición sin entrar en contacto con el producto. Es ampliamente utilizado en tanques y silos porque tolera adecuadamente polvo, vapores y condiciones severas de operación.
+          </li>
+        </ul>
+
+        <figure class="imagen-wiki">
+          <img src="diagramavega.jpg" alt="Diagrama de medición de nivel por radar VEGAPULS 6X">
+          <figcaption class="pie-imagen">Figura 6. Principio de medición de nivel mediante ondas electromagnéticas de radar (VEGAPULS 6X).</figcaption>
+        </figure>
+
+        <h3 class="subtema">Tipo de sensor</h3>
+
+        <p class="texto">
+          El sensor de nivel por radar pertenece a la categoría de sensores electrónicos activos, ya que genera sus propias ondas electromagnéticas para realizar la medición. En aplicaciones industriales suele utilizar transmisores de dos hilos con salida de corriente de 4 a 20 mA para integrarse fácilmente con sistemas de supervisión y control.
+        </p>
+
+        <p class="texto">
+          Al tratarse de una tecnología de medición sin contacto, presenta ventajas importantes como la ausencia de desgaste mecánico, menores requerimientos de mantenimiento y una elevada resistencia frente a ambientes corrosivos o condiciones de operación exigentes.
+        </p>
+
+        <h3 class="subtema">Hoja de datos (Modelo comercial: VEGAPULS 6X — VEGA Grieshaber KG)</h3>
+        <p class="texto">
+          Para esta sección se tomó como referencia el VEGAPULS 6X de VEGA Grieshaber KG, un equipo industrial que integra las frecuencias de 6, 26 y 80 GHz en una sola plataforma tanto para líquidos como para sólidos a granel (VEGA Grieshaber KG, s. f.-a).
+        </p>
+        <table class="datasheet-table">
+          <thead>
+            <tr>
+              <th>Parámetro</th>
+              <th>Especificación (VEGAPULS 6X)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Rango máximo de medición</strong></td>
+              <td>Hasta 120 m (ajuste de fábrica de depósito vacío en 120,000 m)</td>
+            </tr>
+            <tr>
+              <td><strong>Error / Precisión en líquidos</strong></td>
+              <td>±1 mm (para distancias de medición superiores a 0,25 m; por debajo de este umbral disminuye la precisión)</td>
+            </tr>
+            <tr>
+              <td><strong>Frecuencias de operación</strong></td>
+              <td>Banda C (6 GHz), Banda K (26 GHz) y Banda W (80 GHz)</td>
+            </tr>
+            <tr>
+              <td><strong>Temperatura de proceso</strong></td>
+              <td>-196 °C a +250 °C (versión estándar); hasta +450 °C en versiones de alta temperatura</td>
+            </tr>
+            <tr>
+              <td><strong>Presión de proceso</strong></td>
+              <td>-1 bar a 160 bar (según el tipo de antena y conexión mecánica)</td>
+            </tr>
+            <tr>
+              <td><strong>Temperatura ambiente</strong></td>
+              <td>-40 °C a +80 °C</td>
+            </tr>
+            <tr>
+              <td><strong>Grado de protección</strong></td>
+              <td>IP66/IP67 e IP66/IP68 (0,2 bar)</td>
+            </tr>
+            <tr>
+              <td><strong>Conexiones a proceso</strong></td>
+              <td>Roscas desde G ¾ o NPT; bridas desde DN 20 / ¾&quot; (antenas de trompeta, encapsuladas o de lente)</td>
+            </tr>
+            <tr>
+              <td><strong>Sensibilidad / Tiempo de integración</strong></td>
+              <td>Atenuación configurable de 0 a 999 s (ajuste de fábrica: 0 s)</td>
+            </tr>
+            <tr>
+              <td><strong>Tipo de alimentación (2 hilos)</strong></td>
+              <td>12...35 V DC (18...35 V DC con iluminación de pantalla activa); carga máx. típica de 545 Ω a 24 V DC</td>
+            </tr>
+            <tr>
+              <td><strong>Tipo de alimentación (4 hilos)</strong></td>
+              <td>Baja tensión: 9,6...48 V DC / 20...42 V AC; tensión de red: 90...253 V AC (50/60 Hz)</td>
+            </tr>
+            <tr>
+              <td><strong>Señal de salida y comunicación</strong></td>
+              <td>4...20 mA / HART, PROFIBUS PA, FOUNDATION Fieldbus, Modbus, Ethernet-APL y Bluetooth (app VEGA Tools)</td>
+            </tr>
+            <tr>
+              <td><strong>Seguridad funcional</strong></td>
+              <td>Certificación hasta SIL2 (y SIL3 en arquitectura redundante); corriente de fallo configurable (3,6 mA por defecto)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="texto">
+          <strong>Notas de montaje:</strong> Para obtener mediciones confiables, se recomienda instalar el sensor a una distancia mínima aproximada de 200 mm respecto a las paredes del tanque y evitar su colocación directamente sobre el punto de entrada del producto. Asimismo, es conveniente realizar un ajuste inicial de ecos falsos cuando existan agitadores, tuberías internas u otros elementos que puedan generar reflexiones adicionales de la señal (VEGA Grieshaber KG, 2022).
+        </p>
+
+        <h3 class="subtema">Ejemplo de aplicaciones en la industria</h3>
+        <ul class="lista-wiki">
+          <li><strong>Petróleo y combustibles:</strong> Control de inventarios y protección contra sobrellenado en tanques de almacenamiento.</li>
+
+          <li><strong>Industria química:</strong> Medición de nivel en tanques que contienen productos corrosivos o a altas temperaturas.</li>
+
+          <li><strong>Agua y aguas residuales:</strong> Supervisión del nivel en estaciones de bombeo, depósitos y procesos de tratamiento.</li>
+
+          <li><strong>Alimentos y farmacéutica:</strong> Control de nivel en recipientes sometidos a procesos de limpieza y condiciones higiénicas estrictas.</li>
+
+          <li><strong>Minería y sólidos a granel:</strong> Monitoreo de silos, tolvas y sistemas de almacenamiento de materiales particulados.</li>
+        </ul>
+
+        <h3 class="subtema">Balance de ventajas y limitaciones</h3>
+        <table class="datasheet-table">
+          <thead>
+            <tr>
+              <th>Ventajas principales</th>
+              <th>Limitaciones y cuidados</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Alta precisión y estabilidad:</strong> Mantiene un margen de ±1 mm sin importar cambios de temperatura, presión o vapores en el tanque.</td>
+              <td><strong>Ecos parásitos en tanques complejos:</strong> Si hay serpentines, agitadores o techos abovedados, es necesario guardar un mapa de ecos falsos al arrancarlo.</td>
+            </tr>
+            <tr>
+              <td><strong>Sin mantenimiento mecánico:</strong> Al no tocar el producto, no se desgasta por abrasión ni se corroe con químicos fuertes.</td>
+              <td><strong>Dependencia dieléctrica:</strong> Materiales con constante dieléctrica muy baja reducen el alcance útil o obligan a usar frecuencias más altas.</td>
+            </tr>
+            <tr>
+              <td><strong>Inmunidad al polvo y vapor:</strong> Trabaja sin cortes en ambientes con mucho polvo donde el ultrasonido o el láser fallan.</td>
+              <td><strong>Sin lectura de interfase (versión NCR):</strong> El radar sin contacto solo ve la superficie superior; no detecta capas inferiores de otro líquido.</td>
+            </tr>
+            <tr>
+              <td><strong>Soporta condiciones extremas:</strong> Hay versiones que resisten hasta 450 °C y 160 bar en procesos pesados.</td>
+              <td><strong>Zona muerta cercana:</strong> A menos de 0,25 m de la antena disminuye la exactitud nominal.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- *******************************************************************
+           SECCIÓN 4: SENSOR DE NIVEL CAPACITIVO
+           ******************************************************************* -->
+      <section id="sensor4" class="card">
+        <h2 class="titulo-tema">4. Sensor de nivel capacitivo</h2>
 
         <h3 class="subtema">Introducción y definición</h3>
         <p class="texto">
@@ -793,7 +1024,7 @@
 
         <figure class="imagen-wiki">
           <img src="https://via.placeholder.com/500x250?text=Sensor+Capacitivo+Liquicap+FMI51" alt="Sonda capacitiva de varilla Endress+Hauser Liquicap M FMI51">
-          <figcaption class="pie-imagen">Figura 5. Sonda capacitiva de varilla para medición continua de nivel (modelo de referencia Endress+Hauser Liquicap M FMI51).</figcaption>
+          <figcaption class="pie-imagen">Figura 6. Sonda capacitiva de varilla para medición continua de nivel (modelo de referencia Endress+Hauser Liquicap M FMI51).</figcaption>
         </figure>
 
         <h3 class="subtema">Funcionamiento</h3>
@@ -863,7 +1094,7 @@
 
         <figure class="imagen-wiki">
           <img src="https://via.placeholder.com/500x250?text=Esquema+Sonda+Capacitiva+Nivel" alt="Esquema de medición de nivel capacitiva con sonda y contraelectrodo">
-          <figcaption class="pie-imagen">Figura 6. Esquema conceptual del condensador formado por la sonda de nivel y el contraelectrodo / pared del depósito.</figcaption>
+          <figcaption class="pie-imagen">Figura 7. Esquema conceptual del condensador formado por la sonda de nivel y el contraelectrodo / pared del depósito.</figcaption>
         </figure>
 
         <h3 class="subtema">Tipo de sensor</h3>
@@ -969,40 +1200,6 @@
             </tr>
           </tbody>
         </table>
-      </section>
-
-      <!-- *******************************************************************
-           SECCIÓN 4: SENSOR DE NIVEL CAPACITIVO
-           ******************************************************************* -->
-      <section id="sensor4" class="card">
-        <h2 class="titulo-tema">4. Sensor de nivel capacitivo</h2>
-        
-        <h3 class="subtema">Funcionamiento</h3>
-        <!-- EDITAR: Explicación del funcionamiento -->
-        <p class="texto">Explica aquí el funcionamiento.</p>
-        
-        <!-- EDITAR IMAGEN: Reemplaza el enlace dentro de src="..." -->
-        <figure class="imagen-wiki">
-          <img src="https://via.placeholder.com/500x250?text=Diagrama+Sensor+Capacitivo" alt="Sensor capacitivo">
-          <figcaption class="pie-imagen">Figura 7. Sonda capacitiva instalada en un depósito industrial.</figcaption>
-        </figure>
-        
-        <h3 class="subtema">Tipo de sensor</h3>
-        <p class="texto">Electrónico.</p>
-        
-        <!-- EDITAR: Marca, modelo y datos reales de la tabla -->
-        <h3 class="subtema">Hoja de datos (Modelo comercial: [Marca y Modelo])</h3>
-        <table class="datasheet-table">
-          <tr><th>Parámetro</th><th>Especificación</th></tr>
-          <tr><td><strong>Rango</strong></td><td>-</td></tr>
-          <tr><td><strong>Sensibilidad</strong></td><td>-</td></tr>
-          <tr><td><strong>Error / Precisión</strong></td><td>-</td></tr>
-          <tr><td><strong>Tipo de alimentación</strong></td><td>-</td></tr>
-          <tr><td><strong>Señal de salida</strong></td><td>-</td></tr>
-        </table>
-        
-        <h3 class="subtema">Ejemplo de aplicaciones en la industria</h3>
-        <p class="texto">Describe aquí las aplicaciones industriales.</p>
       </section>
 
       <!-- ***********************
@@ -1318,13 +1515,6 @@
             </tr>
           </tbody>
         </table>
-
-        <h3 class="subtema">Referencias bibliográficas</h3>
-        <ul class="texto">
-          <li>Creus Solé, A. (2010). <em>Instrumentación Industrial</em> (8.ª ed.). Alfaomega / Marcombo. (Capítulo 5: Medición de Nivel).</li>
-          <li>Dunn, W. C. (2005). <em>Introduction to Instrumentation, Sensors, and Process Control</em>. Artech House. (Chapter 3: Pressure and Level Sensors).</li>
-          <li>Lipták, B. G. (Ed.). (2003). <em>Instrument Engineers' Handbook, Volume 1: Process Measurement and Analysis</em> (4th ed.). CRC Press. (Chapter 3: Level Measurement).</li>
-        </ul>
       </section>
 
       <!-- *******************************************************************
@@ -1333,37 +1523,24 @@
            y libros/sitios que consultó usando una etiqueta <li>...</li>.
            ******************************************************************* -->
       <section id="bibliografia" class="card">
-        <h2 class="titulo-tema">Bibliografía (Formato APA)</h2>
-     <ul class="lista-apa">
-  <li>Creus Solé, A. (2011). <em>Instrumentación industrial</em> (8.ª ed.). Alfaomega.</li>
-
-  <li>Dunn, W. C. (2006). <em>Introduction to instrumentation, sensors, and process control</em>. Artech House.</li>
-
-  <li>Emerson. (2012). Hoja de datos del producto: Rosemount serie 5400 - Transmisor de nivel por radar sin contacto, de dos hilos (00813-0109-4026, Rev IA).</li>
-
-  <li>Endress+Hauser. (2024). Información técnica Levelflex FMP51 Modbus - Radar de onda guiada (TI01454F/23/ES/04.24-00).</li>
-
-  <li>Intempco. (s. f.). <em>LFT01 Series continuous float level transmitter: Installation &amp; operating manual</em> [Hoja de datos]. Instrumart. https://www.instrumart.com/assets/LFT01-manual.pdf</li>
-
-  <li>Lipták, B. G. (Ed.). (2003). <em>Instrument engineers' handbook: Process measurement and analysis</em> (4.ª ed., Vol. 1). CRC Press.</li>
-
-  <li>Metrolog. (s. f.). <em>ULS Series ultrasonic level transmitter</em> [Hoja de datos]. https://www.metrolog.net/files/uls_en_metrolog.pdf</li>
-
-  <li>Microsonic. (s. f.). <em>Principio de funcionamiento de los sensores ultrasónicos</em>. https://www.microsonic.de/es/soporte/sensores-ultrasonicos/principio</li>
-
-  <li>Termosoluciones. (s. f.). <em>Sensores de nivel: Principio de funcionamiento y aplicaciones industriales</em>. https://termosoluciones.com.co/sensores-de-nivel/</li>
-
-  <li>VEGA Grieshaber KG. (2022). Instrucciones de servicio: VEGAPULS 6X - De dos hilos 4 ... 20 mA/HART (66190-ES-220201).</li>
-
-  <li>VEGA Grieshaber KG. (s. f.-a). Data sheet VEGAPULS 6X: Sensor de radar para la medición continua de nivel de líquidos y sólidos a granel (66414-ES).</li>
-
-  <li>WIKA. (s. f.). <em>Float switch, Model RLS-3000</em> [Hoja de datos]. https://www.wika.com/media/Data-sheets/Level/Float-switches/ds_lm5006_en_co.pdf</li>
-<li>Endress+Hauser. (2025). <em>Información técnica: Liquicap M FMI51</em> (T101490F/23/ES/04.25-00).</li>
-
-  <li>Endress+Hauser. (2025). Documentación técnica de referencia sobre constantes dieléctricas y detección de nivel en la familia Liquicap M / FTI51.</li>
-
-  <li>Escobar Díaz, A., Rodríguez Figueroa, N. M., &amp; Hurtado Beltrán, A. (2016). Estado de conocimiento de instrumentación de nivel: principios de medición. <em>Visión Electrónica</em>, 10(2), 237-248. </li>
-     </ul>
+        <h2 class="titulo-tema">Bibliografía</h2>
+        <ul class="lista-apa">
+          <li>Creus Solé, A. (2011). <em>Instrumentación industrial</em> (8.ª ed.). Alfaomega.</li>
+          <li>Dunn, W. C. (2006). <em>Introduction to instrumentation, sensors, and process control</em>. Artech House.</li>
+          <li>Emerson. (2012). Hoja de datos del producto: Rosemount serie 5400 - Transmisor de nivel por radar sin contacto, de dos hilos (00813-0109-4026, Rev IA).</li>
+          <li>Endress+Hauser. (2024). Información técnica Levelflex FMP51 Modbus - Radar de onda guiada (TI01454F/23/ES/04.24-00).</li>
+          <li>Endress+Hauser. (2025). <em>Información técnica: Liquicap M FMI51</em> (T101490F/23/ES/04.25-00).</li>
+          <li>Endress+Hauser. (2025). Documentación técnica de referencia sobre constantes dieléctricas y detección de nivel en la familia Liquicap M / FTI51.</li>
+          <li>Escobar Díaz, A., Rodríguez Figueroa, N. M., &amp; Hurtado Beltrán, A. (2016). Estado de conocimiento de instrumentación de nivel: principios de medición. <em>Visión Electrónica</em>, 10(2), 237-248.</li>
+          <li>Intempco. (s. f.). <em>LFT01 Series continuous float level transmitter: Installation &amp; operating manual</em> [Hoja de datos]. Instrumart. https://www.instrumart.com/assets/LFT01-manual.pdf</li>
+          <li>Lipták, B. G. (Ed.). (2003). <em>Instrument engineers' handbook: Process measurement and analysis</em> (4.ª ed., Vol. 1). CRC Press.</li>
+          <li>Metrolog. (s. f.). <em>ULS Series ultrasonic level transmitter</em> [Hoja de datos]. https://www.metrolog.net/files/uls_en_metrolog.pdf</li>
+          <li>Microsonic. (s. f.). <em>Principio de funcionamiento de los sensores ultrasónicos</em>. https://www.microsonic.de/es/soporte/sensores-ultrasonicos/principio</li>
+          <li>Termosoluciones. (s. f.). <em>Sensores de nivel: Principio de funcionamiento y aplicaciones industriales</em>. https://termosoluciones.com.co/sensores-de-nivel/</li>
+          <li>VEGA Grieshaber KG. (2022). Instrucciones de servicio: VEGAPULS 6X - De dos hilos 4 ... 20 mA/HART (66190-ES-220201).</li>
+          <li>VEGA Grieshaber KG. (s. f.-a). Data sheet VEGAPULS 6X: Sensor de radar para la medición continua de nivel de líquidos y sólidos a granel (66414-ES).</li>
+          <li>WIKA. (s. f.). <em>Float switch, Model RLS-3000</em> [Hoja de datos]. https://www.wika.com/media/Data-sheets/Level/Float-switches/ds_lm5006_en_co.pdf</li>
+        </ul>
       </section>
 
     </main>
