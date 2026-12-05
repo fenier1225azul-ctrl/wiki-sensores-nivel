@@ -111,6 +111,72 @@
 
     .portada-box {
       border-top: 6px solid #003b5c;
+      text-align: center;
+    }
+
+    .portada-encabezado {
+      background-color: #003b5c;
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 6px;
+      margin-bottom: 18px;
+    }
+
+    .portada-encabezado h1 {
+      font-family: Arial, sans-serif;
+      font-size: 14pt;
+      font-weight: bold;
+      margin: 0 0 4px 0;
+      letter-spacing: 0.5px;
+    }
+
+    .portada-encabezado p {
+      font-family: Arial, sans-serif;
+      font-size: 11pt;
+      margin: 0;
+      color: #dbeafe;
+    }
+
+    .portada-tema {
+      margin: 16px 0;
+      padding: 14px;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+    }
+
+    .portada-tema h2 {
+      font-family: Arial, sans-serif;
+      font-size: 14pt;
+      font-weight: bold;
+      color: #003b5c;
+      margin: 0 0 6px 0;
+    }
+
+    .portada-tema p {
+      font-family: Arial, sans-serif;
+      font-size: 12pt;
+      margin: 0;
+      color: #334155;
+    }
+
+    .datos-portada p {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .lista-integrantes {
+      list-style: none;
+      padding: 0;
+      margin: 6px 0 16px 0;
+    }
+
+    .lista-integrantes li {
+      font-family: Arial, sans-serif;
+      font-size: 12pt;
+      line-height: 1.5;
+      text-align: center;
+      margin-bottom: 4px;
     }
 
     /* RÚBRICA: Títulos de temas -> Arial 14pt en negritas */
@@ -143,6 +209,10 @@
       margin-top: 0;
       margin-bottom: 10px;
       text-align: justify;
+    }
+
+    .datos-portada p, .datos-portada li {
+      text-align: center;
     }
 
     .lista-wiki {
@@ -271,7 +341,8 @@
         <small>Tema 3.4: Sensores de Nivel</small>
       </div>
       <ul>
-        <li><a href="#portada">Portada e Introducción</a></li>
+        <li><a href="#presentacion">Presentación</a></li>
+        <li><a href="#introduccion">Introducción</a></li>
         <li><a href="#sensor1">1. Sensor por Flotador</a></li>
         <li><a href="#sensor2">2. Sensor Ultrasónico</a></li>
         <li><a href="#sensor3">3. Sensor por Radar</a></li>
@@ -288,36 +359,55 @@
     <main class="content">
 
       <!-- *******************************************************************
-           SECCIÓN 0: PORTADA E INTRODUCCIÓN
+           SECCIÓN 0A: PRESENTACIÓN (PORTADA)
            ******************************************************************* -->
-      <section id="portada" class="card portada-box">
-        <h1 class="titulo-tema">3.4 Sensores de Nivel</h1>
-        
-        <div class="datos-portada">
-          <p><strong>Institución educativa:</strong> Benemérita Universidad Autónoma de Puebla (BUAP)</p>
-          <!-- EDITAR: Escribe el nombre exacto de tu materia -->
-          <p><strong>Materia:</strong> Instrumentación de Sistemas Mecatrónicos</p>
-          
-          <p><strong>Alumnos desarrolladores:</strong></p>
-          <!-- EDITAR: Escribe los nombres completos de los 5 integrantes del equipo -->
-          <ul>
-            <li>Fernanda Zoe Rodríguez Hernández</li>
-            <li>Integrante 2</li>
-            <li>Integrante 3</li>
-            <li>Integrante 4</li>
-            <li>Integrante 5</li>
-          </ul>
-          
-          <!-- EDITAR: Verifica si tu periodo es Otoño 2026 o Primavera 2026 -->
-          <p><strong>Ciclo escolar / Periodo:</strong> Otoño 2026</p>
+      <section id="presentacion" class="card portada-box">
+        <div class="portada-encabezado">
+          <h1>BENEMÉRITA UNIVERSIDAD AUTÓNOMA DE PUEBLA</h1>
+          <p>FACULTAD DE CIENCIAS DE LA ELECTRÓNICA</p>
         </div>
 
-        <hr>
+        <div class="datos-portada">
+          <p><strong>Carrera:</strong><br>Licenciatura en Ingeniería Mecatrónica</p>
+          <p><strong>Materia:</strong><br>Instrumentación de Sistemas Mecatrónicos (NRC: 34994)</p>
 
-        <!-- Marco conceptual general del tema 3.4 -->
-        <h2 class="subtema">Introducción / Marco Conceptual</h2>
+          <div class="portada-tema">
+            <h2>WIKI: 3.4 SENSORES DE NIVEL</h2>
+            <p>Principios físicos, especificaciones comerciales y aplicaciones industriales</p>
+          </div>
+
+          <p><strong>Docente:</strong><br>Enrique Rafael García Sánchez</p>
+          <p><strong>Equipo 9 — Integrantes:</strong></p>
+          <ul class="lista-integrantes">
+            <li>Rivera Castañeda Eduardo</li>
+            <li>Rodríguez Hernández Fernanda Zoe</li>
+            <li>Roldán Macías Cristian Jafeth</li>
+            <li>Ruiz Barrales Christian</li>
+            <li>Trinker Noriega Gabriel</li>
+          </ul>
+
+          <p><strong>Periodo:</strong> Otoño 2026</p>
+          <p><strong>Fecha:</strong> 4 de diciembre de 2026</p>
+          <p><strong>Lugar:</strong> Puebla, Pue.</p>
+        </div>
+      </section>
+
+      <!-- *******************************************************************
+           SECCIÓN 0B: INTRODUCCIÓN
+           ******************************************************************* -->
+      <section id="introduccion" class="card">
+        <h2 class="titulo-tema">Introducción</h2>
         <p class="texto">
-          La medición de nivel consiste en determinar la altura o el volumen que ocupa un líquido o un sólido granular dentro de un tanque, silo o recipiente. En los procesos industriales, el control de nivel es crítico tanto para garantizar la continuidad de la operación y la calidad del producto como para prevenir derrames, sobrepresiones o daños en bombas y equipos.
+          En los procesos industriales y sistemas automatizados, conocer con exactitud cuánto material se encuentra almacenado dentro de un tanque, silo o recipiente es fundamental para mantener la estabilidad de la operación. La medición de nivel permite determinar la altura o el volumen que ocupa un líquido o un sólido granular respecto a una referencia establecida, lo que resulta indispensable tanto para llevar el control de inventarios como para proteger bombas, evitar derrames y garantizar condiciones seguras de trabajo.
+        </p>
+        <p class="texto">
+          A lo largo del desarrollo de la instrumentación industrial, los métodos para medir nivel han evolucionado desde dispositivos mecánicos sencillos de lectura visual o contacto directo hasta transmisores electrónicos capaces de operar a distancia sin tocar el fluido. Esta diversidad responde a que no existe un único sensor universal: cada proceso presenta retos distintos, como la presencia de espuma, vapores, corrosión, cambios bruscos de temperatura, altas presiones o materiales con diferentes propiedades eléctricas y densidades (Creus Solé, 2011).
+        </p>
+        <p class="texto">
+          De manera general, los instrumentos de medición de nivel suelen dividirse según el principio físico que aprovechan para detectar la superficie del producto —como el empuje por flotación, la propagación de ondas acústicas o electromagnéticas, la variación de capacitancia eléctrica o la presión ejercida por una columna de líquido— así como por su alcance, distinguiendo entre detectores de punto fijo para alarmas y medidores continuos que entregan una señal proporcional a todo el rango del depósito.
+        </p>
+        <p class="texto">
+          En esta Wiki se analizan cinco de las tecnologías más representativas dentro del tema <strong>3.4 Sensores de Nivel</strong>: el sensor por flotador, el ultrasónico, el de radar, el capacitivo y el hidrostático. Para cada uno se detalla su principio físico de operación, su clasificación, las especificaciones técnicas de un modelo comercial real, sus principales aplicaciones industriales y un balance práctico entre sus ventajas y limitaciones.
         </p>
       </section>
 
